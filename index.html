@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>モアじゃがペイントー for Web | Ver. 26.3.1 - 美術・デザイン学習グラフィック制作ツール</title>
+<title>モアじゃがペイントー for Web | Ver. 26.4.0 - 美術・デザイン学習グラフィック制作ツール</title>
 <meta name="description" content="小・中・高校の美術・情報学習やChromebookでの授業利用に最適な、ブラウザ完結型の安全なグラフィック制作・ベクター作図・画像編集ソフトウェアです。">
 <meta name="rating" content="General">
 <meta name="audience" content="all">
@@ -14,21 +14,26 @@
 <meta property="og:title" content="モアじゃがペイントー for Web | 教育・美術授業用グラフィック制作ツール">
 <meta property="og:description" content="学校のChromebookやPCブラウザで安全に動作する、美術・デザイン学習向けのデジタル作図・画像編集アプリケーション。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://morejaga-paint-web.netlify.app/">
 <meta name="twitter:card" content="summary">
-<link rel="canonical" href="https://netlify.app">
-<link rel="manifest" href="./manifest.json">
+<meta name="msvalidate.01" content="EE3D41102CDDAB7C27FF4C83293644EB" />
+<meta name="theme-color" content="#0284C7">
+<link rel="canonical" href="https://morejaga-paint-web.netlify.app/">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": ["WebApplication", "SoftwareApplication"],
   "name": "モアじゃがペイントー for Web",
+  "url": "https://morejaga-paint-web.netlify.app/",
   "applicationCategory": "EducationalApplication, DesignApplication, UtilitiesApplication",
   "educationalUse": "Art, Illustration, Digital Design, Classroom Activity, STEM",
   "typicalAgeRange": "6-99",
   "isFamilyFriendly": true,
   "accessibilityFeature": ["highContrastDisplay", "resizeText", "alternativeText"],
   "operatingSystem": "ChromeOS, Windows, macOS, iOS, Android",
-  "softwareVersion": "26.3.1",
+  "softwareVersion": "26.4.0",
   "description": "小・中・高校の美術授業や情報教育、デジタルデザイン学習を支援するブラウザ完結型の安全なグラフィック制作・ベクター作図ソフトウェア。",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
 }
@@ -80,8 +85,9 @@ input[type="text"],input[type="number"],select{background:var(--bg);color:var(--
 .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .edu-box{background:var(--bg);padding:12px;border-radius:10px;border:1px solid var(--border)}
 #editor-screen{flex:1;display:none;overflow:hidden;flex-direction:row}
-#pen-rack{width:clamp(112px,10vw,132px);background:var(--panel);border-right:2px solid var(--border);padding:8px 0 8px 8px;display:flex;flex-direction:column;gap:5px;z-index:25;overflow-y:auto;flex-shrink:0}
-.pen-item{width:92%;padding:7px 8px;border-radius:10px 0 0 10px;display:flex;align-items:center;gap:6px;font-size:clamp(11px,1vw,12px);font-weight:800;text-align:left;background:var(--card);border:1px solid var(--border);border-right:none;opacity:0.82;flex-shrink:0}
+#pen-rack{width:clamp(138px,12vw,158px);background:var(--panel);border-right:2px solid var(--border);padding:8px 0 8px 8px;display:flex;flex-direction:column;gap:5px;z-index:25;overflow-y:auto;flex-shrink:0}
+.pen-item{width:100%;min-width:0;padding:7px 6px;border-radius:10px 0 0 10px;display:flex;align-items:center;gap:5px;font-size:clamp(10px,.9vw,12px);font-weight:800;text-align:left;background:var(--card);border:1px solid var(--border);border-right:none;opacity:0.82;flex-shrink:0}
+.pen-item>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pen-item .p-ico{font-size:clamp(15px,1.4vw,18px);transition:transform .12s}
 .pen-item.active{width:98%;padding:9px 10px;font-size:clamp(12px,1.1vw,13px);background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:2px solid #ffffff;border-right:none;opacity:1;box-shadow:-3px 4px 14px var(--accent-glow)}
 .pen-item.active .p-ico{transform:scale(1.18)}
@@ -120,8 +126,9 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none
 .cc-history-bar{position:absolute;top:12px;left:12px;z-index:22;display:flex;gap:8px}
 .cc-round-btn{width:40px;height:40px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(15,23,42,0.82);color:#fff;border:1.5px solid rgba(255,255,255,0.28);box-shadow:0 4px 12px rgba(0,0,0,0.35);backdrop-filter:blur(4px)}
 body.light .cc-round-btn{background:rgba(255,255,255,0.88);color:#0f172a;border-color:rgba(15,23,42,0.2)}
-#navigator-box{position:absolute;top:12px;right:12px;z-index:21;width:136px;background:rgba(15,23,42,0.88);border:1.5px solid #475569;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px;box-shadow:0 4px 14px rgba(0,0,0,0.4)}
-#nav-canvas{position:relative;width:100%;height:84px;background:#fff;border-radius:4px;cursor:grab;pointer-events:auto}
+#navigator-box{position:absolute;top:12px;right:12px;z-index:21;width:clamp(136px,18vw,200px);max-width:calc(100% - 24px);background:rgba(15,23,42,0.88);border:1.5px solid #475569;border-radius:8px;padding:5px;display:flex;flex-direction:column;gap:3px;box-shadow:0 4px 14px rgba(0,0,0,0.4)}
+#navigator-box.collapsed #nav-canvas,#navigator-box.collapsed #nav-size-lbl{display:none}
+#nav-canvas{position:relative;align-self:center;width:135px;height:90px;background:#fff;border-radius:4px;cursor:grab;pointer-events:auto}
 #loupe{position:fixed;pointer-events:none;display:none;z-index:100;width:74px;height:74px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,0.8);transform:translate(-50%,-135%);align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:10px;font-weight:bold;color:#fff;text-shadow:0 1px 3px #000}
 #lasso-bar{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:25;background:rgba(15,23,42,0.95);color:#fff;border:2px solid #38bdf8;border-radius:10px;padding:5px 8px;display:none;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:95%}
 aside{width:clamp(245px,18vw,280px);background:var(--panel);border-left:2px solid var(--border);padding:8px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;z-index:20;flex-shrink:0}
@@ -180,6 +187,16 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
 .m-tab{flex:1;padding:5px;font-size:11px;border-radius:6px;background:var(--card);border:1px solid var(--border);text-align:center}
 .m-tab.active{background:var(--accent);color:#fff;border-color:#7dd3fc}
 .m-fold-btn{padding:5px 10px;font-size:11px;border-radius:6px;background:#334155;color:#facc15;border:1px solid #64748b;font-weight:900}
+.recent-grid .swatch.empty{background:var(--card);border:1px dashed var(--border);cursor:default}
+#art-title{font-size:16px!important}
+@media (min-width:821px) and (max-width:1120px){
+  header{gap:3px;padding:4px 5px}
+  header button{padding:4px 6px;font-size:10px}
+  #editor-controls{gap:3px!important;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap}
+  #art-title{width:78px!important}
+  .brand{font-size:12px}
+}
+@media (max-width:820px){#art-title{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -196,9 +213,10 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
     <button id="btn-mirror" onclick="toggleMirror()" data-t="btnMirrorOff">🪞 対称</button>
     <button id="btn-flip" onclick="toggleFlipView()" data-t="btnFlip">🔄 反転</button>
     <button id="btn-bg" onclick="cycleCanvasBg()" data-t="btnBgWhite">[白]</button>
-    <button id="btn-grid" class="pc-only" onclick="toggleGrid()">🔲 方眼</button>
-    <button id="btn-mono" class="pc-only" onclick="toggleMonoCheck()">👁️ 明暗</button>
-    <button id="btn-frame" class="pc-only" onclick="cyclePreviewFrame()">🖼️ 枠</button>
+    <button id="btn-grid" class="pc-only" onclick="toggleGrid()" data-t="btnGrid">🔲 方眼</button>
+    <button id="btn-guide" class="pc-only" onclick="cycleGuideMode()" data-t="guideNone">📏 補助線: なし</button>
+    <button id="btn-mono" class="pc-only" onclick="toggleMonoCheck()" data-t="btnMono">👁️ 明暗</button>
+    <button id="btn-frame" class="pc-only" onclick="cyclePreviewFrame()" data-t="btnFrame">🖼️ 枠</button>
     <button class="pc-only" onclick="rotateCanvasView(-30)" title="左へ30°回転">↺</button>
     <button class="pc-only" onclick="rotateCanvasView(0)" title="回転リセット">0°</button>
     <button class="pc-only" onclick="rotateCanvasView(30)" title="右へ30°回転">↻</button>
@@ -207,13 +225,14 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
     <span id="autosave-badge">💾 保存済</span>
   </div>
   <button id="mobile-btn" onclick="toggleMobileMode()">📱 スマホ表示</button>
+  <button id="screen-mode-btn" onclick="openScreenModeModal()" data-t="screenModeTitle">画面モード</button>
   <button id="theme-btn" onclick="toggleTheme()" data-t="btnLight">☀️ ライト</button>
   <button class="lang-btn" onclick="toggleLanguage()" id="lang-btn" translate="no">🌐 EN</button>
 </header>
 
 <main id="home-screen">
   <h1 style="margin:0;font-size:25px;text-align:center" data-t="appTitle">🥔 モアじゃがペイントー for Web</h1>
-  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.3.1 ULTRA</div>
+  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.0</div>
   <p style="margin:0;color:var(--sub);font-size:13px;text-align:center" data-t="homeSub">PC・Chromebook本体に .morejaga ファイルで安全保存＆ブラウザ内ギャラリーで作品一覧管理</p>
 
   <div class="start-cards">
@@ -277,7 +296,7 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
       </div>
     </div>
     <footer style="text-align:center;font-size:11px;border-top:1px solid var(--border);padding-top:8px">
-      モアじゃがペイントー for Web (Ver. 26.3.1) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
+      モアじゃがペイントー for Web (Ver. 26.4.0) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
     </footer>
   </section>
 
@@ -317,8 +336,9 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
 
     <div id="navigator-box" class="pc-only">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#cbd5e1;font-weight:bold;padding:0 2px">
-        <span>🗺️ 全体プレビュー</span>
+        <span data-t="navigatorTitle">🗺️ 全体プレビュー</span>
         <span id="nav-size-lbl" translate="no">900×600</span>
+        <button class="mini-btn" onclick="toggleNavigator()" data-t="foldLabel">畳む</button>
       </div>
       <canvas id="nav-canvas" width="180" height="120"></canvas>
     </div>
@@ -392,6 +412,7 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
         <div style="display:flex;gap:3px">
           <button class="mini-btn pc-only" onclick="duplicateActiveLayer()" title="レイヤー複製">📋</button>
           <button class="mini-btn pc-only" onclick="mergeLayerDown()" title="下のレイヤーと結合">⤵️</button>
+          <button class="mini-btn" onclick="mergeVisibleLayers()" data-t="mergeVisible" title="表示中レイヤーを結合">表示レイヤー結合</button>
           <button class="mini-btn pc-only" onclick="clearActiveLayer()" title="選択レイヤーを全消去">🧹</button>
           <button class="mini-btn" style="background:#0284c7;color:#fff" onclick="addRasterLayer()" data-t="btnAddLayer">＋ 追加</button>
         </div>
@@ -429,27 +450,27 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
 <!-- 新規プロジェクト作成モーダル（プロジェクト名＆サイズ指定） -->
 <div id="new-project-modal" class="modal-backdrop" onclick="closeModal('new-project-modal')">
   <div class="modal-card" style="width:340px;align-items:stretch" onclick="event.stopPropagation()">
-    <div style="font-weight:900;font-size:15px;text-align:center">🎨 新しいプロジェクトを作成</div>
+    <div style="font-weight:900;font-size:15px;text-align:center" data-t="newModalTitle">🎨 新しいプロジェクトを作成</div>
     <div class="sl-row">
-      <span>📝 プロジェクト名（作品タイトル）</span>
+      <span data-t="projectNameLabel">📝 プロジェクト名（作品タイトル）</span>
       <input type="text" id="new-proj-name" value="無題の作品" style="width:100%;padding:7px;font-size:13px">
     </div>
     <div class="sl-row">
-      <span>📐 キャンバスサイズ（プリセット）</span>
+      <span data-t="canvasSizeLabel">📐 キャンバスサイズ（プリセット）</span>
       <div class="size-pills" style="justify-content:flex-start">
-        <button id="m-sz-900x600" class="size-pill active" onclick="setModalSize(900,600,'m-sz-900x600')">横長 900×600</button>
-        <button id="m-sz-600x900" class="size-pill" onclick="setModalSize(600,900,'m-sz-600x900')">縦長 600×900</button>
-        <button id="m-sz-800x800" class="size-pill" onclick="setModalSize(800,800,'m-sz-800x800')">正方形 800×800</button>
-        <button id="m-sz-1280x720" class="size-pill" onclick="setModalSize(1280,720,'m-sz-1280x720')">HD 1280×720</button>
+        <button id="m-sz-900x600" class="size-pill active" onclick="setModalSize(900,600,'m-sz-900x600')" data-t="sizeLandscape">横長 900×600</button>
+        <button id="m-sz-600x900" class="size-pill" onclick="setModalSize(600,900,'m-sz-600x900')" data-t="sizePortrait">縦長 600×900</button>
+        <button id="m-sz-800x800" class="size-pill" onclick="setModalSize(800,800,'m-sz-800x800')" data-t="sizeSquare">正方形 800×800</button>
+        <button id="m-sz-1280x720" class="size-pill" onclick="setModalSize(1280,720,'m-sz-1280x720')" data-t="sizeHd">HD 1280×720</button>
       </div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;font-size:12px">
-      <span>幅: <input type="number" id="new-proj-w" value="900" min="100" max="2400" style="width:72px;padding:5px"> px</span>
-      <span>高さ: <input type="number" id="new-proj-h" value="600" min="100" max="2400" style="width:72px;padding:5px"> px</span>
+      <span><span data-t="widthLabel">幅:</span> <input type="number" id="new-proj-w" value="900" min="100" max="2400" style="width:72px;padding:5px"> px</span>
+      <span><span data-t="heightLabel">高さ:</span> <input type="number" id="new-proj-h" value="600" min="100" max="2400" style="width:72px;padding:5px"> px</span>
     </div>
     <div style="display:flex;gap:8px;margin-top:4px">
-      <button style="flex:1;padding:8px" onclick="closeModal('new-project-modal')">キャンセル</button>
-      <button style="flex:1;padding:8px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none" onclick="confirmNewProject()">✨ 作成して開始</button>
+      <button style="flex:1;padding:8px" onclick="closeModal('new-project-modal')" data-t="cancel">キャンセル</button>
+      <button style="flex:1;padding:8px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none" onclick="confirmNewProject()" data-t="createStart">✨ 作成して開始</button>
     </div>
   </div>
 </div>
@@ -457,35 +478,43 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
 <!-- レイヤー単体拡大プレビューモーダル -->
 <div id="layer-zoom-modal" class="modal-backdrop" onclick="closeModal('layer-zoom-modal')">
   <div class="modal-card" onclick="event.stopPropagation()">
-    <div style="font-weight:900;font-size:14px" id="lzoom-title">🔍 レイヤー単体拡大プレビュー</div>
+    <div style="font-weight:900;font-size:14px" id="lzoom-title">🔍 <span data-t="layerZoomTitle">レイヤー単体拡大プレビュー</span></div>
     <img id="lzoom-img" style="max-width:85vw;max-height:72vh;object-fit:contain;border:2px solid #64748b;border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,#cbd5e1 25%,transparent 25%),linear-gradient(-45deg,#cbd5e1 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#cbd5e1 75%),linear-gradient(-45deg,transparent 75%,#cbd5e1 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0">
-    <button onclick="closeModal('layer-zoom-modal')" style="padding:6px 20px">閉じる</button>
+    <button onclick="closeModal('layer-zoom-modal')" style="padding:6px 20px" data-t="close">閉じる</button>
   </div>
 </div>
 
 <!-- 色調補正モーダル -->
 <div id="tone-modal" class="modal-backdrop" onclick="cancelToneModal()">
   <div class="modal-card" style="width:300px" onclick="event.stopPropagation()">
-    <div style="font-weight:900;font-size:14px">🌈 レイヤー色調補正</div>
-    <div class="sl-row" style="width:100%"><span>色相シフト: <b id="tone-h-val">0°</b></span><input type="range" id="tone-h" min="-180" max="180" value="0" oninput="previewToneFilter()"></div>
-    <div class="sl-row" style="width:100%"><span>彩度: <b id="tone-s-val">100%</b></span><input type="range" id="tone-s" min="0" max="200" value="100" oninput="previewToneFilter()"></div>
-    <div class="sl-row" style="width:100%"><span>明るさ: <b id="tone-b-val">100%</b></span><input type="range" id="tone-b" min="20" max="200" value="100" oninput="previewToneFilter()"></div>
+    <div style="font-weight:900;font-size:14px" data-t="toneModalTitle">🌈 レイヤー色調補正</div>
+    <div class="sl-row" style="width:100%"><span><span data-t="hueShift">色相シフト:</span> <b id="tone-h-val">0°</b></span><input type="range" id="tone-h" min="-180" max="180" value="0" oninput="previewToneFilter()"></div>
+    <div class="sl-row" style="width:100%"><span><span data-t="saturation">彩度:</span> <b id="tone-s-val">100%</b></span><input type="range" id="tone-s" min="0" max="200" value="100" oninput="previewToneFilter()"></div>
+    <div class="sl-row" style="width:100%"><span><span data-t="brightness">明るさ:</span> <b id="tone-b-val">100%</b></span><input type="range" id="tone-b" min="20" max="200" value="100" oninput="previewToneFilter()"></div>
     <div style="display:flex;gap:8px;width:100%">
-      <button style="flex:1" onclick="cancelToneModal()">キャンセル</button>
-      <button style="flex:1;background:#0284c7;color:#fff" onclick="applyToneFilter()">✅ 適用する</button>
+      <button style="flex:1" onclick="cancelToneModal()" data-t="cancel">キャンセル</button>
+      <button style="flex:1;background:#0284c7;color:#fff" onclick="applyToneFilter()" data-t="apply">✅ 適用する</button>
     </div>
   </div>
 </div>
 <!-- タイムラプス動画プレビュー＆書き出しモーダル -->
 <div id="video-modal" class="modal-backdrop" onclick="closeModal('video-modal')">
   <div class="modal-card" onclick="event.stopPropagation()">
-    <div style="font-weight:900;font-size:14px">🎬 制作工程（タイムラプス）プレビュー</div>
+    <div style="font-weight:900;font-size:14px" data-t="videoModalTitle">🎬 制作工程（タイムラプス）プレビュー</div>
     <canvas id="video-prev-canvas" width="450" height="300" style="position:static;width:auto;height:auto;max-width:85vw;max-height:60vh;border:2px solid #64748b;border-radius:8px;background:#fff"></canvas>
     <div style="display:flex;gap:8px">
-      <button onclick="playTimelapsePreview()">▶️ 再生</button>
-      <button onclick="exportTimelapse()" style="background:#db2777;color:#fff">💾 動画ファイル保存 (.webm)</button>
-      <button onclick="closeModal('video-modal')">閉じる</button>
+      <button onclick="playTimelapsePreview()" data-t="play">▶️ 再生</button>
+      <button onclick="exportTimelapse()" style="background:#db2777;color:#fff" data-t="exportVideo">💾 動画ファイル保存 (.webm)</button>
+      <button onclick="closeModal('video-modal')" data-t="close">閉じる</button>
     </div>
+  </div>
+</div>
+<div id="screen-mode-modal" class="modal-backdrop" onclick="closeModal('screen-mode-modal')">
+  <div class="modal-card" style="width:320px" onclick="event.stopPropagation()">
+    <div style="font-weight:900;font-size:14px" data-t="screenModeTitle">画面モード</div>
+    <button onclick="applyScreenMode('pc')" data-t="modePc">🖥️ PCモード</button>
+    <button onclick="applyScreenMode('tablet')" data-t="modeTablet">📲 タブレットモード</button>
+    <button onclick="applyScreenMode('mobile')" data-t="modeMobile">📱 スマホモード</button>
   </div>
 </div>
 <script>
@@ -510,6 +539,7 @@ const words = {
   btnMirrorOn: ["🪞 対称ON", "🪞 Mir:ON"], btnMirrorOff: ["🪞 対称", "🪞 Mirror"], btnFlip: ["🔄 反転", "🔄 Flip"],
   btnBgWhite: ["[白]", "[White]"], btnBgBlack: ["[黒]", "[Black]"], btnBgGray: ["[灰]", "[Gray]"], btnBgTrans: ["[透明]", "[Trans]"],
   btnFull: ["🖥️ 全画面", "🖥️ Full"], btnTimelapse: ["🎬 動画", "🎬 Video"],
+  btnGrid: ["🔲 方眼", "🔲 Grid"], btnMono: ["👁️ 明暗", "👁️ Values"], btnFrame: ["🖼️ 枠", "🖼️ Frame"],
   layersTitle: ["レイヤー管理", "Layers"], btnAddLayer: ["＋ 追加", "+ Add"], layerVector: ["📐 ベクター層", "📐 Vector Layer"],
   layerPrefix: ["レイヤー", "Layer"], blendNormal: ["通常", "Normal"], blendMult: ["乗算(影)", "Multiply"], blendScreen: ["発光(光)", "Screen"],
   clipTitle: ["下のレイヤーでクリッピング", "Clip to Layer Below"], lockTitle: ["透明ピクセル保護", "Alpha Lock"],
@@ -534,7 +564,21 @@ const words = {
   untitled: ["無題の作品", "Untitled Work"], leaveMsg: ["ホーム画面に戻りますか？（ブラウザ内に自動保存されています）", "Return to home screen?"],
   savedToast: ["✅ プロジェクトファイルに保存しました！", "✅ Saved to project file!"], noTraceAlert: ["先に下絵画像を読み込んでください。", "Please load a trace image first."],
   noFramesAlert: ["まだ作画履歴がありません。", "No drawing history recorded yet."], makingVideo: ["🎬 工程動画を生成中...", "🎬 Generating timelapse video..."],
-  autoSaved: ["💾 保存済", "💾 Saved"], autoSaving: ["⏳ 保存中...", "⏳ Saving..."]
+  autoSaved: ["💾 保存済", "💾 Saved"], autoSaving: ["⏳ 保存中...", "⏳ Saving..."],
+  screenModeTitle: ["画面モードを選択", "Choose Screen Mode"], modePc: ["🖥️ PCモード", "🖥️ Desktop"], modeTablet: ["📲 タブレットモード", "📲 Tablet"], modeMobile: ["📱 スマホモード", "📱 Mobile"],
+  guideNone: ["📏 補助線: なし", "📏 Guide: None"], guideHorizontal: ["📏 補助線: 水平", "📏 Guide: Horizontal"], guideVertical: ["📏 補助線: 垂直", "📏 Guide: Vertical"], guideOnePoint: ["📏 補助線: 1点透視", "📏 Guide: 1-point"], guideTwoPoint: ["📏 補助線: 2点透視", "📏 Guide: 2-point"],
+  mergeVisible: ["表示レイヤー結合", "Merge Visible"], navigatorTitle: ["🗺️ 全体プレビュー", "🗺️ Navigator"], foldLabel: ["畳む", "Fold"], openLabel: ["開く", "Open"],
+  quotaWarning: ["⚠️ 保存容量の上限です", "⚠️ Storage limit reached"], untitledCopy: ["コピー", "Copy"],
+  newModalTitle: ["🎨 新しいプロジェクトを作成", "🎨 New Project"], projectNameLabel: ["📝 プロジェクト名（作品タイトル）", "📝 Project title"], canvasSizeLabel: ["📐 キャンバスサイズ（プリセット）", "📐 Canvas size (presets)"], cancel: ["キャンセル", "Cancel"], createStart: ["✨ 作成して開始", "✨ Create and Start"],
+  layerZoomTitle: ["レイヤー単体拡大プレビュー", "Layer Preview"], close: ["閉じる", "Close"], toneModalTitle: ["🌈 レイヤー色調補正", "🌈 Layer Tone"], hueShift: ["色相シフト:", "Hue shift:"], saturation: ["彩度:", "Saturation:"], brightness: ["明るさ:", "Brightness:"], apply: ["✅ 適用する", "✅ Apply"],
+  videoModalTitle: ["🎬 制作工程（タイムラプス）プレビュー", "🎬 Timelapse Preview"], play: ["▶️ 再生", "▶️ Play"], exportVideo: ["💾 動画ファイル保存 (.webm)", "💾 Export video (.webm)"],
+  deleteGalleryConfirm: ["この作品をブラウザギャラリーから削除しますか？", "Delete this artwork from the browser gallery?"], layerLimitAlert: ["レイヤーは最大20枚までです。", "Maximum 20 layers allowed."],
+  hiddenMergeAlert: ["非表示レイヤーは結合できません。目のチェックをONにしてください。", "Cannot merge hidden layers. Show both layers before merging."],
+  unsupportedVideo: ["このブラウザは動画書き出しに未対応です。", "This browser does not support video export."],
+  folderHelp: ["「📂 プロジェクトを開く」またはブラウザ自動保存ギャラリーをご利用ください。", "Use Open Project or the local browser gallery."],
+  loadError: ["ファイルの読み込みに失敗しました。", "Failed to load the project file."], imageError: ["画像の読み込みに失敗しました。", "Failed to load image."],
+  textPrompt: ["配置するテキストを入力してください：", "Enter text to place:"],
+  sizeLandscape: ["横長 900×600", "Landscape 900×600"], sizePortrait: ["縦長 600×900", "Portrait 600×900"], sizeSquare: ["正方形 800×800", "Square 800×800"], sizeHd: ["HD 1280×720", "HD 1280×720"], widthLabel: ["幅:", "Width:"], heightLabel: ["高さ:", "Height:"]
 };
 
 let li = 0, tool = 'brush', prevTool = 'brush', penType = 'ballpen', curColor = '#0284c7', isLight = false;
@@ -544,7 +588,7 @@ let W = 900, H = 600, pendingTraceMode = false;
 
 const tC = document.getElementById('trace-canvas'), pC = document.getElementById('preview-canvas'), vC = document.getElementById('vector-canvas'), gC = document.getElementById('guide-canvas'), hitC = document.getElementById('hit-canvas'), navC = document.getElementById('nav-canvas');
 const tX = tC.getContext('2d'), pX = pC.getContext('2d'), vX = vC.getContext('2d'), gX = gC.getContext('2d'), navX = navC.getContext('2d');
-let layers = [], activeIdx = 0, vecs = [], actVec = null, selIdx = -1, undos = [], redos = [], frames = [];
+let layers = [], activeIdx = 0, vecs = [], actVec = null, selIdx = -1, undos = [], redos = [], frames = [], historyGen = 0;
 
 const swatches = [
   '#09090b','#334155','#64748b','#cbd5e1','#ffffff','#78350f','#a16207','#d6d3d1',
@@ -566,9 +610,10 @@ function applyCanvasDimensions(w, h) {
   const cc = document.getElementById('canvas-container');
   cc.style.width = W + 'px'; cc.style.height = H + 'px';
   [tC, pC, vC, gC, hitC].forEach(c => { c.width = W; c.height = H; });
-  const navRatio = W / H;
-  navC.width = 180; navC.height = Math.round(180 / navRatio);
-  navC.style.height = Math.min(110, Math.round(128 / navRatio)) + 'px';
+  const navScale = Math.min(180 / W, 90 / H);
+  const navWidth = W * navScale, navHeight = H * navScale;
+  navC.width = Math.max(1, Math.round(navWidth * 2)); navC.height = Math.max(1, Math.round(navHeight * 2));
+  navC.style.width = navWidth + 'px'; navC.style.height = navHeight + 'px';
   const lbl = document.getElementById('nav-size-lbl'); if (lbl) lbl.textContent = `${W}×${H}`;
 }
 
@@ -604,19 +649,23 @@ function makeCompressedThumb() {
   tc.width = Math.round(W * sc); tc.height = Math.round(H * sc);
   const tx = tc.getContext('2d'); tx.fillStyle = '#ffffff'; tx.fillRect(0, 0, tc.width, tc.height);
   tx.drawImage(m, 0, 0, tc.width, tc.height);
-  return tc.toDataURL('image/jpeg', 0.78);
+  const thumb = tc.toDataURL('image/jpeg', 0.78);
+  tc.width = 0; tc.height = 0; m.width = 0; m.height = 0;
+  return thumb;
 }
 function performAutoSave() {
   return enqueueDB(async () => {
     if (!layers.length) return;
     try {
       if (!currentArtId) currentArtId = 'art_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-      const title = (document.getElementById('art-title').value || words.untitled[li]).trim();
+      const title = document.getElementById('art-title').value.trim() || words.untitled[li];
+      document.getElementById('art-title').value = title;
       const sL = layers.map(l => ({ name: l.name, visible: l.visible, opacity: l.opacity, blend: l.blend, clip: l.clip, lock: l.lock, data: l.canvas.toDataURL() }));
       const traceDataUrl = traceImg ? (() => {
         const c = document.createElement('canvas'); const sc = Math.min(900 / traceImg.width, 900 / traceImg.height, 1);
         c.width = Math.round(traceImg.width * sc); c.height = Math.round(traceImg.height * sc);
-        c.getContext('2d').drawImage(traceImg, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.8);
+        c.getContext('2d').drawImage(traceImg, 0, 0, c.width, c.height);
+        const data = c.toDataURL('image/jpeg', 0.8); c.width = 0; c.height = 0; return data;
       })() : null;
       const record = {
         id: currentArtId, title: title, w: W, h: H, updatedTs: Date.now(), updatedAt: new Date().toLocaleString(),
@@ -632,7 +681,15 @@ function performAutoSave() {
       });
       isDirty = false;
       const b = document.getElementById('autosave-badge'); b.textContent = words.autoSaved[li]; b.style.color = '#10b981';
-    } catch (e) {}
+    } catch (e) {
+      const badge = document.getElementById('autosave-badge');
+      const error = e && e.target && e.target.error ? e.target.error : e;
+      if (error && (error.name === 'QuotaExceededError' || error.code === 22 || error.code === 1014)) {
+        badge.style.display = 'inline-block'; badge.textContent = words.quotaWarning[li]; badge.style.color = '#ef4444';
+      } else {
+        console.error('Automatic save failed:', error);
+      }
+    }
   });
 }
 async function refreshBrowserGallery() {
@@ -658,10 +715,10 @@ async function refreshBrowserGallery() {
         grid.appendChild(card);
       });
     };
-  } catch (e) {}
+  } catch (e) { console.error('Could not refresh the local gallery:', e); }
 }
 function deleteBrowserWork(id) {
-  if (!confirm(li === 0 ? 'この作品をブラウザギャラリーから削除しますか？' : 'Delete this artwork from browser gallery?')) return;
+  if (!confirm(words.deleteGalleryConfirm[li])) return;
   enqueueDB(async () => {
     const db = await openGalleryDB();
     await new Promise(res => { const tx = db.transaction(STORE_WORKS, 'readwrite'); tx.objectStore(STORE_WORKS).delete(id); tx.oncomplete = res; });
@@ -677,7 +734,7 @@ function loadBrowserWork(id) {
       const db = await openGalleryDB();
       const d = await new Promise(res => { const r = db.transaction(STORE_WORKS, 'readonly').objectStore(STORE_WORKS).get(id); r.onsuccess = () => res(r.result); r.onerror = () => res(null); });
       if (!d) return;
-      sessionId++; const sid = sessionId;
+      sessionId++; historyGen++; const sid = sessionId;
       resetCanvasModes(); applyCanvasDimensions(d.w || 900, d.h || 600);
       fileHandle = null; currentArtId = d.id; workSeconds = d.workSeconds || 0; updateTimerUI();
       document.getElementById('art-title').value = d.title || words.untitled[li];
@@ -703,15 +760,23 @@ function updateTimerUI() {
 window.addEventListener('pagehide', () => { if (isDirty) performAutoSave(); });
 window.addEventListener('beforeunload', e => { if (isDirty && document.getElementById('editor-screen').style.display === 'flex') { e.preventDefault(); e.returnValue = ''; } });
 function toggleMobileMode(forceState) {
-  isMobileMode = (typeof forceState === 'boolean') ? forceState : !isMobileMode;
+  applyScreenMode((typeof forceState === 'boolean' ? forceState : !isMobileMode) ? 'mobile' : 'pc');
+}
+function openScreenModeModal() { document.getElementById('screen-mode-modal').style.display = 'flex'; }
+function applyScreenMode(mode) {
+  commitLasso(); draw = false; lassoMove = false;
+  isMobileMode = mode !== 'pc';
   document.body.classList.toggle('mobile-mode', isMobileMode);
-  document.body.classList.toggle('force-pc', !isMobileMode && window.innerWidth <= 820);
-  const btn = document.getElementById('mobile-btn'), hTitle = document.getElementById('home-mobile-title');
-  if (btn) btn.textContent = isMobileMode ? '💻 PC表示' : '📱 スマホ表示';
-  if (hTitle) hTitle.textContent = isMobileMode ? '💻 PC表示に切替' : '📱 スマホ表示に切替';
+  document.body.classList.toggle('tablet-mode', mode === 'tablet');
+  document.body.classList.toggle('force-pc', mode === 'pc');
+  document.getElementById('mobile-btn').textContent = isMobileMode ? (li === 0 ? '💻 PC表示' : '💻 Desktop') : (li === 0 ? '📱 スマホ表示' : '📱 Mobile');
+  const hTitle = document.getElementById('home-mobile-title');
+  if (hTitle) hTitle.textContent = isMobileMode ? (li === 0 ? '💻 PC表示に切替' : '💻 Switch to PC') : (li === 0 ? '📱 スマホ表示に切替' : '📱 Switch to Mobile');
+  closeModal('screen-mode-modal');
   fitCanvasToScreen();
 }
 function switchMobileDock(tab) {
+  commitLasso(); draw = false; lassoMove = false;
   if (isDockFolded) toggleMobileDockFold(false);
   document.getElementById('mtab-color').classList.toggle('active', tab === 'color');
   document.getElementById('mtab-layer').classList.toggle('active', tab === 'layer');
@@ -720,10 +785,17 @@ function switchMobileDock(tab) {
   fitCanvasToScreen();
 }
 function toggleMobileDockFold(forceFold) {
+  commitLasso(); draw = false; lassoMove = false;
   isDockFolded = (typeof forceFold === 'boolean') ? forceFold : !isDockFolded;
   document.getElementById('right-panels-wrapper').classList.toggle('collapsed', isDockFolded);
-  document.getElementById('mfold-btn').textContent = isDockFolded ? '▲ 開く' : '▼ 畳む';
+  document.getElementById('mfold-btn').textContent = (isDockFolded ? '▲ ' : '▼ ') + words[isDockFolded ? 'openLabel' : 'foldLabel'][li];
   setTimeout(fitCanvasToScreen, 160);
+}
+function toggleNavigator() {
+  const box = document.getElementById('navigator-box'), button = box.querySelector('button');
+  box.classList.toggle('collapsed');
+  button.dataset.t = box.classList.contains('collapsed') ? 'openLabel' : 'foldLabel';
+  applyLang();
 }
 function fitCanvasToScreen() {
   if (document.getElementById('editor-screen').style.display !== 'flex') return;
@@ -742,7 +814,7 @@ window.addEventListener('resize', () => {
   }, 100);
 });
 if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitCanvasToScreen, 100); });
-if (window.innerWidth <= 820) toggleMobileMode(true);
+if (window.innerWidth <= 820) { isMobileMode = true; document.body.classList.add('mobile-mode'); }
 
 function switchColorTab(tab) {
   document.getElementById('tab-pal').classList.toggle('active', tab === 'pal');
@@ -791,6 +863,9 @@ function renderRecentColors() {
     const s = document.createElement('div'); s.className = 'swatch' + (col.toLowerCase() === curColor.toLowerCase() ? ' sel' : '');
     s.style.background = col; s.onclick = () => setCurColor(col); rb.appendChild(s);
   });
+  while (rb.children.length < 15) {
+    const empty = document.createElement('div'); empty.className = 'swatch empty'; empty.setAttribute('aria-hidden', 'true'); rb.appendChild(empty);
+  }
 }
 const svBox = document.getElementById('sv-box'), hueSl = document.getElementById('hue-slider');
 let curHue = 200, curS = 0.98, curV = 0.78, svDrag = false;
@@ -820,39 +895,46 @@ function updateNavigator() {
     if (!navC || document.getElementById('editor-screen').style.display !== 'flex') return;
     const nw = navC.width, nh = navC.height;
     navX.clearRect(0, 0, nw, nh); navX.fillStyle = '#ffffff'; navX.fillRect(0, 0, nw, nh);
-    navX.drawImage(renderMerged(false), 0, 0, nw, nh);
-    const rx = Math.max(0, (nw / 2) - (nw / (2 * zScale)) - (panX * (nw / (W * zScale))));
-    const ry = Math.max(0, (nh / 2) - (nh / (2 * zScale)) - (panY * (nh / (H * zScale))));
-    const rw = Math.min(nw, nw / zScale), rh = Math.min(nh, nh / zScale);
+    const imageScale = Math.min(nw / W, nh / H), imageWidth = W * imageScale, imageHeight = H * imageScale;
+    const imageX = (nw - imageWidth) / 2, imageY = (nh - imageHeight) / 2;
+    const merged = renderMerged(false);
+    navX.drawImage(merged, imageX, imageY, imageWidth, imageHeight);
+    merged.width = 0; merged.height = 0;
+    const rw = Math.min(imageWidth, imageWidth / zScale), rh = Math.min(imageHeight, imageHeight / zScale);
+    const rx = Math.max(imageX, Math.min(imageX + imageWidth - rw, imageX + imageWidth / 2 - imageWidth / (2 * zScale) - panX * (imageWidth / (W * zScale))));
+    const ry = Math.max(imageY, Math.min(imageY + imageHeight - rh, imageY + imageHeight / 2 - imageHeight / (2 * zScale) - panY * (imageHeight / (H * zScale))));
     navX.strokeStyle = '#ef4444'; navX.lineWidth = 2; navX.strokeRect(rx, ry, rw, rh);
   }, 80);
 }
 navC.addEventListener('pointerdown', e => {
   const r = navC.getBoundingClientRect();
-  const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+  const imageScale = Math.min(navC.width / W, navC.height / H);
+  const imageWidth = W * imageScale, imageHeight = H * imageScale;
+  const canvasX = (e.clientX - r.left) * navC.width / r.width;
+  const canvasY = (e.clientY - r.top) * navC.height / r.height;
+  const nx = Math.max(0, Math.min(1, (canvasX - (navC.width - imageWidth) / 2) / imageWidth));
+  const ny = Math.max(0, Math.min(1, (canvasY - (navC.height - imageHeight) / 2) / imageHeight));
   panX = (0.5 - nx) * W * zScale; panY = (0.5 - ny) * H * zScale; updateZoom();
 });
-function makeLayerCanvas(u) {
+function makeLayerCanvas(u, isCurrent = () => true) {
   const c = document.createElement('canvas'), disp = document.createElement('canvas');
   c.width = disp.width = W; c.height = disp.height = H;
-  if (u) { const im = new Image(); im.onload = () => { c.getContext('2d').drawImage(im, 0, 0); renderAllComposites(); updateLayerThumbs(); updateNavigator(); }; im.src = u; }
+  if (u) { const im = new Image(); im.onload = () => { if (!isCurrent()) return; c.getContext('2d').drawImage(im, 0, 0); renderAllComposites(); updateLayerThumbs(); updateNavigator(); }; im.onerror = () => { if (isCurrent()) console.error('Could not decode a layer image.'); }; im.src = u; }
   return { raw: c, disp: disp };
 }
 function initLayers(sv) {
+  const generation = historyGen;
   layers = [];
-  if (sv && sv.length) sv.forEach(s => { const pair = makeLayerCanvas(s.data); layers.push({ name: s.name, visible: s.visible !== false, opacity: s.opacity ?? 1, blend: s.blend || 'source-over', clip: !!s.clip, lock: !!s.lock, canvas: pair.raw, displayCanvas: pair.disp }); });
-  else { const pair = makeLayerCanvas(); layers.push({ name: words.layerPrefix[li] + ' 1', visible: true, opacity: 1, blend: 'source-over', clip: false, lock: false, canvas: pair.raw, displayCanvas: pair.disp }); }
+  if (sv && sv.length) sv.forEach(s => { const pair = makeLayerCanvas(s.data, () => generation === historyGen); layers.push({ name: s.name, visible: s.visible !== false, opacity: s.opacity ?? 1, blend: s.blend || 'source-over', clip: !!s.clip, lock: !!s.lock, canvas: pair.raw, displayCanvas: pair.disp }); });
+  else { const pair = makeLayerCanvas();   layers.push({ name: words.layerPrefix[li] + ' 1', visible: true, opacity: 1, blend: 'source-over', clip: false, lock: false, canvas: pair.raw, displayCanvas: pair.disp }); }
   activeIdx = 0; rebuildStack(); renderLayerUI();
 }
 function renderAllComposites() {
-  for (let i = 0; i < layers.length; i++) {
+  for (let i = layers.length - 1; i >= 0; i--) {
     const l = layers[i], dx = l.displayCanvas.getContext('2d');
     dx.clearRect(0, 0, W, H); dx.drawImage(l.canvas, 0, 0);
     if (l.clip && i < layers.length - 1) {
-      let baseIdx = i + 1; while (baseIdx < layers.length - 1 && layers[baseIdx].clip) baseIdx++;
-      if (!layers[baseIdx].clip) {
-        dx.save(); dx.globalCompositeOperation = 'destination-in'; dx.drawImage(layers[baseIdx].canvas, 0, 0); dx.restore();
-      }
+      dx.save(); dx.globalCompositeOperation = 'destination-in'; dx.drawImage(layers[i + 1].displayCanvas, 0, 0); dx.restore();
     }
   }
 }
@@ -871,13 +953,13 @@ function updateLayerThumbs() { layers.forEach((l, i) => { const im = document.ge
 function zoomLayerPreview(e, idx) {
   e.stopPropagation();
   const l = layers[idx]; if (!l) return;
-  document.getElementById('lzoom-title').textContent = `🔍 ${l.name}（単体拡大プレビュー）`;
+  document.getElementById('lzoom-title').textContent = `🔍 ${l.name} (${words.layerZoomTitle[li]})`;
   document.getElementById('lzoom-img').src = l.canvas.toDataURL();
   document.getElementById('layer-zoom-modal').style.display = 'flex';
 }
 function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 function addRasterLayer() {
-  if (layers.length >= 20) { alert(li === 0 ? 'レイヤーは最大20枚までです。' : 'Maximum 20 layers allowed.'); return; }
+  if (layers.length >= 20) { alert(words.layerLimitAlert[li]); return; }
   commitLasso(); pushUndo();
   const pair = makeLayerCanvas();
   layers.unshift({ name: words.layerPrefix[li] + ' ' + (layers.length + 1), visible: true, opacity: 1, blend: 'source-over', clip: false, lock: false, canvas: pair.raw, displayCanvas: pair.disp });
@@ -888,18 +970,34 @@ function duplicateActiveLayer() {
   commitLasso(); pushUndo();
   const src = layers[activeIdx], pair = makeLayerCanvas();
   pair.raw.getContext('2d').drawImage(src.canvas, 0, 0);
-  layers.splice(activeIdx, 0, { name: src.name + ' コピー', visible: src.visible, opacity: src.opacity, blend: src.blend, clip: false, lock: src.lock, canvas: pair.raw, displayCanvas: pair.disp });
+  layers.splice(activeIdx, 0, { name: src.name + ' ' + words.untitledCopy[li], visible: src.visible, opacity: src.opacity, blend: src.blend, clip: false, lock: src.lock, canvas: pair.raw, displayCanvas: pair.disp });
   rebuildStack(); renderLayerUI(); scheduleAutoSave();
 }
 function mergeLayerDown() {
   if (activeIdx >= layers.length - 1) return;
   const top = layers[activeIdx], bot = layers[activeIdx + 1];
-  if (!top.visible || !bot.visible) { alert(li === 0 ? '非表示レイヤーは結合できません。目のチェックをONにしてください。' : 'Cannot merge hidden layers.'); return; }
+  if (!top.visible || !bot.visible) { alert(words.hiddenMergeAlert[li]); return; }
   commitLasso(); pushUndo();
   const bx = bot.canvas.getContext('2d');
   bx.save(); bx.globalAlpha = top.opacity; bx.globalCompositeOperation = top.blend;
   bx.drawImage(top.displayCanvas, 0, 0); bx.restore();
   layers.splice(activeIdx, 1);
+  rebuildStack(); renderLayerUI(); recordFrame(); scheduleAutoSave();
+}
+function mergeVisibleLayers() {
+  const visibleIndices = layers.map((l, i) => l.visible ? i : -1).filter(i => i >= 0);
+  if (visibleIndices.length < 2) return;
+  commitLasso(); pushUndo(); renderAllComposites();
+  const merged = document.createElement('canvas'); merged.width = W; merged.height = H;
+  const ctx = merged.getContext('2d');
+  visibleIndices.slice().reverse().forEach(i => {
+    const l = layers[i]; ctx.save(); ctx.globalAlpha = l.opacity; ctx.globalCompositeOperation = l.blend; ctx.drawImage(l.displayCanvas, 0, 0); ctx.restore();
+  });
+  const insertAt = visibleIndices[0];
+  layers = layers.filter(l => !l.visible);
+  const display = document.createElement('canvas'); display.width = W; display.height = H;
+  layers.splice(Math.min(insertAt, layers.length), 0, { name: li === 0 ? '表示レイヤー結合' : 'Merged Visible', visible: true, opacity: 1, blend: 'source-over', clip: false, lock: false, canvas: merged, displayCanvas: display });
+  activeIdx = layers.findIndex(l => l.canvas === merged);
   rebuildStack(); renderLayerUI(); recordFrame(); scheduleAutoSave();
 }
 function clearActiveLayer() {
@@ -977,7 +1075,10 @@ function autoTraceVector() {
   for (let y = 0; y < gh && pathCount < 350; y++) for (let x = 0; x < gw && pathCount < 350; x++) {
     const idx = y * gw + x; if (!dark[idx] || vis[idx]) continue; let pts = [], cx = x, cy = y;
     while (pts.length < 140) { vis[cy * gw + cx] = 1; pts.push({ x: cx * step, y: cy * step }); let f = false; for (let dy = -1; dy <= 1 && !f; dy++) for (let dx = -1; dx <= 1 && !f; dx++) { const nx = cx + dx, ny = cy + dy, ni = ny * gw + nx; if (nx >= 0 && nx < gw && ny >= 0 && ny < gh && dark[ni] && !vis[ni]) { cx = nx; cy = ny; f = true; } } if (!f) break; }
-    if (pts.length >= 3) { vecs.push({ pts: pts, col: curColor, sz: 3 }); pathCount++; }
+    if (pts.length >= 3) {
+      const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+      if (Math.max(...xs) - Math.min(...xs) >= 6 && Math.max(...ys) - Math.min(...ys) >= 6) { vecs.push({ pts: pts, col: curColor, sz: 3 }); pathCount++; }
+    }
   }
   tmp.width = 0; tmp.height = 0;
   setTool('vselect'); renderVecs(); recordFrame(); scheduleAutoSave();
@@ -985,7 +1086,10 @@ function autoTraceVector() {
 function recordFrame() {
   if (document.getElementById('video-modal').style.display === 'flex') return;
   if (frames.length >= 140) frames = frames.filter((_, idx) => idx === 0 || idx % 2 === 0);
-  frames.push(renderMerged(true).toDataURL('image/jpeg', 0.72));
+  const merged = renderMerged(true), scale = Math.min(640 / W, 640 / H, 1);
+  const frame = document.createElement('canvas'); frame.width = Math.max(1, Math.round(W * scale)); frame.height = Math.max(1, Math.round(H * scale));
+  frame.getContext('2d').drawImage(merged, 0, 0, frame.width, frame.height);
+  frames.push(frame.toDataURL('image/jpeg', 0.72)); merged.width = 0; merged.height = 0; frame.width = 0; frame.height = 0;
 }
 function openTimelapseModal() {
   if (frames.length < 2) { alert(words.noFramesAlert[li]); return; }
@@ -1008,7 +1112,7 @@ function playTimelapsePreview() {
 }
 function exportTimelapse() {
   if (frames.length < 2) { alert(words.noFramesAlert[li]); return; }
-  if (typeof MediaRecorder === 'undefined') { alert('このブラウザは動画書き出しに未対応です。'); return; }
+  if (typeof MediaRecorder === 'undefined') { alert(words.unsupportedVideo[li]); return; }
   document.getElementById('hint-text').textContent = words.makingVideo[li];
   const vc = document.createElement('canvas'); vc.width = W; vc.height = H; const vx = vc.getContext('2d');
   const mime = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || 'video/webm';
@@ -1040,10 +1144,11 @@ function updateHistoryBtns() {
   if (rBtn) rBtn.disabled = redos.length === 0;
 }
 function applyHistoryState(st) {
+  const generation = ++historyGen;
   if (st.w && st.h && (st.w !== W || st.h !== H)) applyCanvasDimensions(st.w, st.h);
   vecs = JSON.parse(st.v || '[]'); selIdx = -1; renderVecs();
   layers = [];
-  st.layers.forEach(s => { const pair = makeLayerCanvas(s.r); layers.push({ name: s.name, visible: s.visible, opacity: s.opacity, blend: s.blend, clip: s.clip, lock: s.lock, canvas: pair.raw, displayCanvas: pair.disp }); });
+  st.layers.forEach(s => { const pair = makeLayerCanvas(s.r, () => generation === historyGen); layers.push({ name: s.name, visible: s.visible, opacity: s.opacity, blend: s.blend, clip: s.clip, lock: s.lock, canvas: pair.raw, displayCanvas: pair.disp }); });
   activeIdx = Math.min(st.activeIdx || 0, layers.length - 1);
   rebuildStack(); renderLayerUI(); updateHistoryBtns(); recordFrame(); scheduleAutoSave();
 }
@@ -1086,7 +1191,7 @@ window.addEventListener('keydown', e => {
     const step = e.shiftKey ? 10 : 1;
     const dx = e.key === 'ArrowLeft' ? -step : (e.key === 'ArrowRight' ? step : 0);
     const dy = e.key === 'ArrowUp' ? -step : (e.key === 'ArrowDown' ? step : 0);
-    if (lassoPiece) { e.preventDefault(); lState.x += dx; lState.y += dy; drawLassoPreview(); return; }
+    if (lassoPiece) { e.preventDefault(); moveLasso(dx,dy); drawLassoPreview(); return; }
     if (tool === 'vselect' && selIdx >= 0 && vecs[selIdx]) { e.preventDefault(); if (!e.repeat) pushUndo(); vecs[selIdx].pts.forEach(pt => { pt.x += dx; pt.y += dy; }); renderVecs(); return; }
   }
   if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && document.getElementById('editor-screen').style.display === 'flex') {
@@ -1107,6 +1212,7 @@ function sanitizeFilename(raw) {
 }
 function toggleTheme() { isLight = !isLight; document.body.classList.toggle('light', isLight); applyLang(); }
 function applyLang() {
+  document.documentElement.lang = li === 0 ? 'ja' : 'en';
   document.querySelectorAll('[data-t]').forEach(el => { const k = el.getAttribute('data-t'); if (words[k]) el.textContent = words[k][li]; });
   document.getElementById('btn-mirror').textContent = mirror ? words.btnMirrorOn[li] : words.btnMirrorOff[li];
   const bgLabels = [words.btnBgWhite[li], words.btnBgBlack[li], words.btnBgGray[li], words.btnBgTrans[li]];
@@ -1114,6 +1220,12 @@ function applyLang() {
   document.getElementById('theme-btn').textContent = isLight ? words.btnDark[li] : words.btnLight[li];
   document.getElementById('hint-text').textContent = words['hint_' + tool] ? words['hint_' + tool][li] : '';
   document.getElementById('lang-btn').textContent = li === 0 ? '🌐 EN' : '🌐 日本語';
+  document.getElementById('mobile-btn').textContent = isMobileMode ? (li === 0 ? '💻 PC表示' : '💻 Desktop') : (li === 0 ? '📱 スマホ表示' : '📱 Mobile');
+  document.getElementById('home-mobile-title').textContent = isMobileMode ? (li === 0 ? '💻 PC表示に切替' : '💻 Switch to PC') : (li === 0 ? '📱 スマホ表示に切替' : '📱 Switch to Mobile');
+  const guideNames = ['guideNone','guideHorizontal','guideVertical','guideOnePoint','guideTwoPoint'];
+  const guideButton = document.getElementById('btn-guide'); if (guideButton) { guideButton.dataset.t = guideNames[guideMode]; guideButton.textContent = words[guideNames[guideMode]][li]; }
+  const navFold = document.querySelector('#navigator-box button'); if (navFold) { navFold.dataset.t = document.getElementById('navigator-box').classList.contains('collapsed') ? 'openLabel' : 'foldLabel'; navFold.textContent = words[navFold.dataset.t][li]; }
+  document.getElementById('mfold-btn').textContent = (isDockFolded ? '▲ ' : '▼ ') + words[isDockFolded ? 'openLabel' : 'foldLabel'][li];
   renderLayerUI();
 }
 function toggleLanguage() { li = li === 0 ? 1 : 0; applyLang(); refreshBrowserGallery(); }
@@ -1124,6 +1236,8 @@ function resetCanvasModes() {
   document.getElementById('btn-grid').classList.remove('active');
   document.getElementById('btn-mono').classList.remove('active');
   document.getElementById('btn-frame').classList.remove('active');
+  guideMode = 0;
+  document.getElementById('btn-guide').dataset.t = 'guideNone'; document.getElementById('btn-guide').textContent = words.guideNone[li];
   const cc = document.getElementById('canvas-container');
   cc.classList.remove('bg-trans','bg-black','bg-gray','mono-check');
   renderGuides();
@@ -1136,6 +1250,20 @@ function renderGuides() {
     for (let x = step; x < W; x += step) { gX.beginPath(); gX.moveTo(x + 0.5, 0); gX.lineTo(x + 0.5, H); gX.stroke(); }
     for (let y = step; y < H; y += step) { gX.beginPath(); gX.moveTo(0, y + 0.5); gX.lineTo(W, y + 0.5); gX.stroke(); }
     gX.restore();
+  }
+  if (guideMode === 1) {
+    gX.save(); gX.strokeStyle = 'rgba(250, 204, 21, 0.6)'; gX.lineWidth = 1.5; gX.beginPath(); gX.moveTo(0, H / 2); gX.lineTo(W, H / 2); gX.stroke(); gX.restore();
+  } else if (guideMode === 2) {
+    gX.save(); gX.strokeStyle = 'rgba(250, 204, 21, 0.6)'; gX.lineWidth = 1.5; gX.beginPath(); gX.moveTo(W / 2, 0); gX.lineTo(W / 2, H); gX.stroke(); gX.restore();
+  } else if (guideMode === 3 || guideMode === 4) {
+    const horizon = H * 0.48, points = guideMode === 3 ? [W / 2] : [W * 0.22, W * 0.78];
+    gX.save(); gX.strokeStyle = 'rgba(250, 204, 21, 0.38)'; gX.lineWidth = 1;
+    gX.beginPath(); gX.moveTo(0, horizon); gX.lineTo(W, horizon);
+    points.forEach(vx => {
+      gX.moveTo(vx, horizon); gX.lineTo(0, 0); gX.moveTo(vx, horizon); gX.lineTo(0, H);
+      gX.moveTo(vx, horizon); gX.lineTo(W, 0); gX.moveTo(vx, horizon); gX.lineTo(W, H);
+    });
+    gX.stroke(); gX.restore();
   }
   if (mirror) {
     gX.save(); gX.strokeStyle = 'rgba(239, 68, 68, 0.65)'; gX.lineWidth = 1.5; gX.setLineDash([6, 6]);
@@ -1156,9 +1284,11 @@ async function saveProjectFile(saveAs) {
   isFileBusy = true;
   try {
     commitLasso(); selIdx = -1; renderVecs();
-    const safeName = sanitizeFilename(document.getElementById('art-title').value);
+    const titleInput = document.getElementById('art-title');
+    titleInput.value = titleInput.value.trim() || words.untitled[li];
+    const safeName = sanitizeFilename(titleInput.value);
     const sL = layers.map(l => ({ name: l.name, visible: l.visible, opacity: l.opacity, blend: l.blend, clip: l.clip, lock: l.lock, data: l.canvas.toDataURL() }));
-    const payload = { app: 'MoreJagaPaintPRO', ver: '26.3.1', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
+    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.0', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
     const json = JSON.stringify(payload); JSON.parse(json);
     if (window.showSaveFilePicker) {
       try {
@@ -1174,7 +1304,7 @@ async function saveProjectFile(saveAs) {
   } finally { isFileBusy = false; }
 }
 async function openFolderGallery() {
-  if (!window.showDirectoryPicker) { alert(li === 0 ? '「📂 プロジェクトを開く」または下のブラウザ自動保存ギャラリーをご利用ください。' : 'Please use Open Project or Local Browser Gallery.'); return; }
+  if (!window.showDirectoryPicker) { alert(words.folderHelp[li]); return; }
   try {
     const dir = await window.showDirectoryPicker();
     const box = document.getElementById('folder-gallery'); box.innerHTML = '';
@@ -1204,7 +1334,7 @@ async function openProjectFile() {
 function handleProjectFileUpload(e) { const f = e.target.files[0]; if (!f) return; fileHandle = null; const rd = new FileReader(); rd.onload = ev => loadProjectJson(ev.target.result, f.name); rd.readAsText(f); e.target.value = ''; }
 function loadProjectJson(txt, fname) {
   try {
-    sessionId++; resetCanvasModes();
+    sessionId++; historyGen++; resetCanvasModes();
     const d = JSON.parse(String(txt).replace(/^\uFEFF/, ''));
     applyCanvasDimensions(d.w || 900, d.h || 600);
     currentArtId = 'art_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -1212,7 +1342,7 @@ function loadProjectJson(txt, fname) {
     document.getElementById('art-title').value = d.title || fname.replace(/\.[^.]+$/, '');
     tX.clearRect(0, 0, W, H); clearLasso(); traceImg = null; vecs = d.vecs || []; undos = []; redos = []; frames = []; selIdx = -1; renderVecs(); updateHistoryBtns();
     initLayers(d.layers || []); openEditor(); setTimeout(() => { recordFrame(); performAutoSave(); }, 200);
-  } catch { alert(li === 0 ? 'ファイルの読み込みに失敗しました。' : 'Invalid .morejaga file'); }
+  } catch { alert(words.loadError[li]); }
 }
 function goHome() {
   if (!confirm(words.leaveMsg[li])) return;
@@ -1223,39 +1353,109 @@ function goHome() {
   document.getElementById('home-screen').style.display = 'flex';
   refreshBrowserGallery();
 }
-let lassoPts = [], lassoPiece = null, lState = { x: 0, y: 0, sc: 1, rot: 0, flip: false }, lassoMove = false;
+let lassoPts = [], lassoPiece = null, lassoCorners = null, lassoMove = false, lassoCornerDrag = -1;
+function moveLasso(dx, dy) {
+  if (!lassoCorners) return;
+  const minX = Math.min(...lassoCorners.map(p=>p.x)), maxX = Math.max(...lassoCorners.map(p=>p.x));
+  const minY = Math.min(...lassoCorners.map(p=>p.y)), maxY = Math.max(...lassoCorners.map(p=>p.y));
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const bw = maxX - minX, bh = maxY - minY;
+  dx = Math.max(bw / 2 - cx, Math.min(W - bw / 2 - cx, dx));
+  dy = Math.max(bh / 2 - cy, Math.min(H - bh / 2 - cy, dy));
+  lassoCorners.forEach(p => { p.x += dx; p.y += dy; });
+}
 function clearLasso() {
   lassoPts = [];
   if (lassoPiece) { lassoPiece.width = 0; lassoPiece.height = 0; lassoPiece = null; }
+  lassoCorners = null; lassoCornerDrag = -1; lassoMove = false;
   document.getElementById('lasso-bar').style.display = 'none'; pX.clearRect(0, 0, W, H);
+}
+function makePerspectiveLasso() {
+  if (!lassoPiece || !lassoCorners) return null;
+  const minX = Math.max(0, Math.floor(Math.min(...lassoCorners.map(p => p.x))));
+  const minY = Math.max(0, Math.floor(Math.min(...lassoCorners.map(p => p.y))));
+  const maxX = Math.min(W, Math.ceil(Math.max(...lassoCorners.map(p => p.x))));
+  const maxY = Math.min(H, Math.ceil(Math.max(...lassoCorners.map(p => p.y))));
+  const width = maxX - minX, height = maxY - minY;
+  if (width < 1 || height < 1) return null;
+  const [p0, p1, p2, p3] = lassoCorners, dx1 = p1.x - p2.x, dx2 = p3.x - p2.x, dx3 = p0.x - p1.x + p2.x - p3.x;
+  const dy1 = p1.y - p2.y, dy2 = p3.y - p2.y, dy3 = p0.y - p1.y + p2.y - p3.y;
+  const denom = dx1 * dy2 - dx2 * dy1;
+  if (Math.abs(denom) < 1e-6) return null;
+  const g = (dx3 * dy2 - dx2 * dy3) / denom, h = (dx1 * dy3 - dx3 * dy1) / denom;
+  const homography = [
+    p1.x - p0.x + g * p1.x, p3.x - p0.x + h * p3.x, p0.x,
+    p1.y - p0.y + g * p1.y, p3.y - p0.y + h * p3.y, p0.y,
+    g, h, 1
+  ];
+  const [a,b,c,d,e,f,i,j,k] = homography;
+  const det = a*(e*k-f*j)-b*(d*k-f*i)+c*(d*j-e*i);
+  if (Math.abs(det) < 1e-10) return null;
+  const inv = [
+    (e*k-f*j)/det, (c*j-b*k)/det, (b*f-c*e)/det,
+    (f*i-d*k)/det, (a*k-c*i)/det, (c*d-a*f)/det,
+    (d*j-e*i)/det, (b*i-a*j)/det, (a*e-b*d)/det
+  ];
+  const src = lassoPiece.getContext('2d').getImageData(0, 0, lassoPiece.width, lassoPiece.height).data;
+  const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+  const ctx = canvas.getContext('2d'), out = ctx.createImageData(width, height), dst = out.data;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const px = x + minX + 0.5, py = y + minY + 0.5;
+    const z = inv[6]*px + inv[7]*py + inv[8]; if (Math.abs(z) < 1e-8) continue;
+    const u = (inv[0]*px + inv[1]*py + inv[2]) / z, v = (inv[3]*px + inv[4]*py + inv[5]) / z;
+    if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+    const si = (Math.min(lassoPiece.height-1, Math.floor(v*lassoPiece.height))*lassoPiece.width + Math.min(lassoPiece.width-1, Math.floor(u*lassoPiece.width))) * 4;
+    const di = (y * width + x) * 4;
+    dst[di] = src[si]; dst[di+1] = src[si+1]; dst[di+2] = src[si+2]; dst[di+3] = src[si+3];
+  }
+  ctx.putImageData(out, 0, 0);
+  return { canvas, x: minX, y: minY };
+}
+function isInsideLasso(x, y) {
+  if (!lassoCorners) return false;
+  let inside = false;
+  for (let i = 0, j = lassoCorners.length - 1; i < lassoCorners.length; j = i++) {
+    const a = lassoCorners[i], b = lassoCorners[j];
+    if (((a.y > y) !== (b.y > y)) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
 }
 function drawLassoPreview() {
   pX.clearRect(0, 0, W, H); if (!lassoPiece) return;
-  pX.save(); pX.imageSmoothingQuality = 'high';
-  pX.translate(lState.x, lState.y); pX.rotate(lState.rot * Math.PI / 180); pX.scale(lState.sc * (lState.flip ? -1 : 1), lState.sc);
-  pX.drawImage(lassoPiece, -lassoPiece.width / 2, -lassoPiece.height / 2);
-  pX.strokeStyle = '#38bdf8'; pX.lineWidth = 2 / lState.sc; pX.setLineDash([5, 5]);
-  pX.strokeRect(-lassoPiece.width / 2, -lassoPiece.height / 2, lassoPiece.width, lassoPiece.height); pX.restore();
+  const warped = makePerspectiveLasso();
+  if (warped) { pX.drawImage(warped.canvas, warped.x, warped.y); warped.canvas.width = 0; warped.canvas.height = 0; }
+  pX.save(); pX.strokeStyle = '#38bdf8'; pX.lineWidth = 2; pX.setLineDash([5, 5]);
+  pX.beginPath(); lassoCorners.forEach((p, i) => i ? pX.lineTo(p.x, p.y) : pX.moveTo(p.x, p.y)); pX.closePath(); pX.stroke(); pX.setLineDash([]);
+  lassoCorners.forEach(p => { pX.beginPath(); pX.arc(p.x, p.y, 5, 0, Math.PI * 2); pX.fillStyle = '#facc15'; pX.fill(); pX.strokeStyle = '#0f172a'; pX.lineWidth = 1; pX.stroke(); });
+  pX.restore();
 }
 function commitLasso() {
   if (!lassoPiece) return;
   const lay = layers[activeIdx];
   if (lay && lay.visible) {
+    const warped = makePerspectiveLasso();
     const rX = lay.canvas.getContext('2d'); rX.save(); rX.imageSmoothingQuality = 'high';
     if (lay.lock) rX.globalCompositeOperation = 'source-atop';
-    rX.translate(lState.x, lState.y); rX.rotate(lState.rot * Math.PI / 180); rX.scale(lState.sc * (lState.flip ? -1 : 1), lState.sc);
-    rX.drawImage(lassoPiece, -lassoPiece.width / 2, -lassoPiece.height / 2); rX.restore();
+    if (warped) { rX.drawImage(warped.canvas, warped.x, warped.y); warped.canvas.width = 0; warped.canvas.height = 0; }
+    rX.restore();
   }
   clearLasso(); renderAllComposites(); updateLayerThumbs(); recordFrame(); scheduleAutoSave();
 }
-function lassoTransform(scMul, rotAdd, flipToggle) { if (!lassoPiece) return; lState.sc = Math.max(0.2, Math.min(5, lState.sc * scMul)); lState.rot = (lState.rot + rotAdd) % 360; if (flipToggle) lState.flip = !lState.flip; drawLassoPreview(); }
+function lassoTransform(scMul, rotAdd, flipToggle) {
+  if (!lassoPiece || !lassoCorners) return;
+  const cx = lassoCorners.reduce((s,p)=>s+p.x,0)/4, cy = lassoCorners.reduce((s,p)=>s+p.y,0)/4, rad = rotAdd*Math.PI/180;
+  lassoCorners = lassoCorners.map(p => {
+    const x = p.x-cx, y = p.y-cy, fx = flipToggle ? -x : x;
+    return { x: cx + (fx*Math.cos(rad)-y*Math.sin(rad))*scMul, y: cy + (fx*Math.sin(rad)+y*Math.cos(rad))*scMul };
+  });
+  drawLassoPreview();
+}
 function lassoDuplicate() {
   if (!lassoPiece) return;
   const lay = layers[activeIdx], rX = lay.canvas.getContext('2d');
-  rX.save(); rX.imageSmoothingQuality = 'high'; if (lay.lock) rX.globalCompositeOperation = 'source-atop';
-  rX.translate(lState.x, lState.y); rX.rotate(lState.rot * Math.PI / 180); rX.scale(lState.sc * (lState.flip ? -1 : 1), lState.sc);
-  rX.drawImage(lassoPiece, -lassoPiece.width / 2, -lassoPiece.height / 2); rX.restore();
-  lState.x = Math.min(W - 20, lState.x + 22); lState.y = Math.min(H - 20, lState.y + 22);
+  const warped = makePerspectiveLasso();
+  if (warped) { rX.save(); rX.imageSmoothingQuality = 'high'; if (lay.lock) rX.globalCompositeOperation = 'source-atop'; rX.drawImage(warped.canvas, warped.x, warped.y); rX.restore(); warped.canvas.width = 0; warped.canvas.height = 0; }
+  moveLasso(22,22);
   renderAllComposites(); drawLassoPreview(); updateLayerThumbs(); recordFrame(); scheduleAutoSave();
 }
 function lassoFill() { if (!lassoPiece) return; const cx = lassoPiece.getContext('2d'); cx.save(); cx.globalCompositeOperation = 'source-in'; cx.fillStyle = curColor; cx.fillRect(0, 0, lassoPiece.width, lassoPiece.height); cx.restore(); drawLassoPreview(); }
@@ -1275,7 +1475,7 @@ function confirmNewProject() {
   const cw = Math.max(100, Math.min(2400, Number(document.getElementById('new-proj-w').value) || 900));
   const ch = Math.max(100, Math.min(2400, Number(document.getElementById('new-proj-h').value) || 600));
   closeModal('new-project-modal');
-  sessionId++; resetCanvasModes(); applyCanvasDimensions(cw, ch);
+  sessionId++; historyGen++; resetCanvasModes(); applyCanvasDimensions(cw, ch);
   fileHandle = null; currentArtId = 'art_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
   workSeconds = 0; updateTimerUI();
   document.getElementById('art-title').value = rawTitle;
@@ -1317,7 +1517,7 @@ function handleTraceImageUpload(e) {
   rd.onload = ev => {
     const im = new Image();
     im.onload = () => { if (sid !== sessionId) return; traceImg = im; renderTraceLayer(); };
-    im.onerror = () => alert(li === 0 ? '画像の読み込みに失敗しました。' : 'Failed to load image.');
+    im.onerror = () => alert(words.imageError[li]);
     im.src = ev.target.result;
   };
   rd.readAsDataURL(f); e.target.value = '';
@@ -1332,6 +1532,8 @@ function renderTraceLayer() {
 }
 function toggleMirror() { mirror = !mirror; renderGuides(); applyLang(); }
 function toggleGrid() { showGrid = !showGrid; document.getElementById('btn-grid').classList.toggle('active', showGrid); renderGuides(); }
+let guideMode = 0;
+function cycleGuideMode() { guideMode = (guideMode + 1) % 5; applyLang(); renderGuides(); }
 function toggleMonoCheck() { monoCheck = !monoCheck; document.getElementById('btn-mono').classList.toggle('active', monoCheck); document.getElementById('canvas-container').classList.toggle('mono-check', monoCheck); }
 function cyclePreviewFrame() { frameMode = (frameMode + 1) % 3; document.getElementById('btn-frame').classList.toggle('active', frameMode > 0); renderGuides(); }
 function rotateCanvasView(deg) { viewAngle = deg === 0 ? 0 : (viewAngle + deg) % 360; updateZoom(); }
@@ -1506,7 +1708,7 @@ hitC.addEventListener('pointerdown', e => {
   if (tool === 'eyedrop' || e.altKey || e.button === 2) { isPicking = true; pickCache = null; pickColorAt(e, p); hitC.setPointerCapture(e.pointerId); return; }
   if (!tool.startsWith('v') && layers[activeIdx] && !layers[activeIdx].visible) { document.getElementById('hint-text').textContent = words.hiddenWarn[li]; return; }
   if (tool === 'text') {
-    const txt = prompt(li === 0 ? '配置するテキストを入力してください：' : 'Enter text to place:');
+    const txt = prompt(words.textPrompt[li]);
     if (txt && txt.trim()) {
       pushUndo(); const lay = layers[activeIdx], rX = lay.canvas.getContext('2d');
       const fSize = Math.round(16 + (Number(document.getElementById('size-slider').value) / 60) * 80);
@@ -1515,7 +1717,10 @@ hitC.addEventListener('pointerdown', e => {
       const lines = txt.split('\n');
       lines.forEach((ln, idx) => {
         const mw = rX.measureText(ln).width;
-        const tx = Math.max(4, Math.min(W - mw - 6, p.x)), ty = Math.max(4, Math.min(H - fSize * (lines.length - idx) - 6, p.y + idx * fSize * 1.2));
+        const visualX = flipH ? W - p.x : p.x;
+        const clampedX = Math.max(4, Math.min(W - mw - 6, visualX));
+        const tx = flipH ? W - clampedX - mw : clampedX;
+        const ty = Math.max(4, Math.min(H - fSize * (lines.length - idx) - 6, p.y + idx * fSize * 1.2));
         rX.fillText(ln, tx, ty);
       });
       rX.restore(); renderAllComposites(); updateLayerThumbs(); recordFrame(); scheduleAutoSave();
@@ -1527,7 +1732,11 @@ hitC.addEventListener('pointerdown', e => {
     renderAllComposites(); updateLayerThumbs(); recordFrame(); scheduleAutoSave(); return;
   }
   if (tool === 'lasso') {
-    if (lassoPiece && Math.hypot(p.x - lState.x, p.y - lState.y) < Math.max(lassoPiece.width, lassoPiece.height) * lState.sc * 0.65) { lassoMove = true; dsX = p.x; dsY = p.y; hitC.setPointerCapture(e.pointerId); return; }
+    if (lassoPiece && lassoCorners) {
+      const corner = lassoCorners.findIndex(q => Math.hypot(p.x-q.x, p.y-q.y) * zScale < 16);
+      if (corner >= 0) { lassoCornerDrag = corner; hitC.setPointerCapture(e.pointerId); return; }
+      if (isInsideLasso(p.x,p.y)) { lassoMove = true; dsX = p.x; dsY = p.y; hitC.setPointerCapture(e.pointerId); return; }
+    }
     commitLasso(); lassoPts = [p]; draw = true; hitC.setPointerCapture(e.pointerId); return;
   }
   if (tool === 'vpen') { pushUndo(); actVec = { pts: [p], col: curColor, sz: Number(document.getElementById('size-slider').value) }; vecs.push(actVec); selIdx = vecs.length - 1; renderVecs(); hitC.setPointerCapture(e.pointerId); return; }
@@ -1562,9 +1771,9 @@ hitC.addEventListener('pointermove', e => {
   const p = getPos(e);
   if (isPicking) { pickColorAt(e, p); return; }
   if (tool === 'lasso') {
+    if (lassoCornerDrag >= 0 && lassoCorners) { lassoCorners[lassoCornerDrag] = { x: p.x, y: p.y }; drawLassoPreview(); return; }
     if (lassoMove && lassoPiece) {
-      lState.x = Math.max(10, Math.min(W - 10, lState.x + p.x - dsX));
-      lState.y = Math.max(10, Math.min(H - 10, lState.y + p.y - dsY));
+      moveLasso(p.x-dsX, p.y-dsY);
       dsX = p.x; dsY = p.y; drawLassoPreview(); return;
     }
     if (draw) { lassoPts.push(p); pX.clearRect(0, 0, W, H); pX.strokeStyle = '#38bdf8'; pX.lineWidth = 2; pX.setLineDash([5, 5]); pX.beginPath(); lassoPts.forEach((pt, i) => i ? pX.lineTo(pt.x, pt.y) : pX.moveTo(pt.x, pt.y)); pX.stroke(); }
@@ -1597,6 +1806,7 @@ function finishPointerAll(e) {
   if (isPanning) { isPanning = false; hitC.style.cursor = isSpaceDown ? 'grab' : 'crosshair'; return; }
   if (isPicking) { isPicking = false; document.getElementById('loupe').style.display = 'none'; pushRecentColor(curColor); if (tool === 'eyedrop') { if (prevTool === 'brush') selectPen(penType); else setTool(prevTool); } return; }
   if (tool === 'lasso') {
+    if (lassoCornerDrag >= 0) { lassoCornerDrag = -1; return; }
     if (lassoMove) { lassoMove = false; return; }
     if (draw && lassoPts.length > 4) {
       const xs = lassoPts.map(p => p.x), ys = lassoPts.map(p => p.y), bx = Math.max(0, Math.min(...xs)), by = Math.max(0, Math.min(...ys)), bw = Math.min(W - bx, Math.max(...xs) - bx), bh = Math.min(H - by, Math.max(...ys) - by);
@@ -1607,7 +1817,7 @@ function finishPointerAll(e) {
         px.drawImage(layers[activeIdx].canvas, bx, by, bw, bh, 0, 0, bw, bh);
         const rX = layers[activeIdx].canvas.getContext('2d');
         rX.save(); rX.beginPath(); lassoPts.forEach((pt, i) => i ? rX.lineTo(pt.x, pt.y) : rX.moveTo(pt.x, pt.y)); rX.closePath(); rX.clip(); rX.clearRect(bx, by, bw, bh); rX.restore();
-        lassoPiece = pc; lState = { x: bx + bw / 2, y: by + bh / 2, sc: 1, rot: 0, flip: false };
+        lassoPiece = pc; lassoCorners = [{x:bx,y:by},{x:bx+bw,y:by},{x:bx+bw,y:by+bh},{x:bx,y:by+bh}];
         document.getElementById('lasso-bar').style.display = 'flex';
         renderAllComposites(); drawLassoPreview(); updateLayerThumbs();
       } else pX.clearRect(0, 0, W, H);
@@ -1699,13 +1909,19 @@ wsEl.addEventListener('touchend', e => {
     if (isMultiTouch && !twoMoved && (Date.now() - twoTapTime) < 300) {
       twoTapTime = 0; if (maxTouches >= 3) redoAction(); else undoAction();
     }
-    maxTouches = 0; setTimeout(() => { isMultiTouch = false; }, 70);
+    maxTouches = 0; tStartMid = null; isMultiTouch = false; activePenId = null;
   }
 });
+wsEl.addEventListener('touchcancel', () => { tStartMid = null; maxTouches = 0; isMultiTouch = false; activePenId = null; draw = false; });
 
 wsEl.addEventListener('wheel', e => { e.preventDefault(); zScale = Math.min(5, Math.max(0.25, zScale * (e.deltaY < 0 ? 1.12 : 0.88))); updateZoom(); }, { passive: false });
 
 updateSVBox(); applyLang(); refreshBrowserGallery();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  navigator.serviceWorker.register('/sw.js').catch(error => console.error('Service worker registration failed:', error));
+}
 </script>
 </body>
 </html>
