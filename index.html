@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>モアじゃがペイントー for Web | Ver. 26.4.1 - 美術・デザイン学習グラフィック制作ツール</title>
+<title>モアじゃがペイントー for Web | Ver. 26.4.2 - 美術・デザイン学習グラフィック制作ツール</title>
 <meta name="description" content="小・中・高校の美術・情報学習やChromebookでの授業利用に最適な、ブラウザ完結型の安全なグラフィック制作・ベクター作図・画像編集ソフトウェアです。">
 <meta name="rating" content="General">
 <meta name="audience" content="all">
@@ -20,6 +20,7 @@
 <meta name="theme-color" content="#0284C7">
 <link rel="canonical" href="https://morejaga-paint-web.netlify.app/">
 <link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <script type="application/ld+json">
 {
@@ -33,7 +34,7 @@
   "isFamilyFriendly": true,
   "accessibilityFeature": ["highContrastDisplay", "resizeText", "alternativeText"],
   "operatingSystem": "ChromeOS, Windows, macOS, iOS, Android",
-  "softwareVersion": "26.4.1",
+  "softwareVersion": "26.4.2",
   "description": "小・中・高校の美術授業や情報教育、デジタルデザイン学習を支援するブラウザ完結型の安全なグラフィック制作・ベクター作図ソフトウェア。",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
 }
@@ -236,7 +237,7 @@ body.mobile-mode .m-fold-btn{display:block}
 
 <main id="home-screen">
   <h1 style="margin:0;font-size:25px;text-align:center" data-t="appTitle">🥔 モアじゃがペイントー for Web</h1>
-  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.1</div>
+  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.2</div>
   <p style="margin:0;color:var(--sub);font-size:13px;text-align:center" data-t="homeSub">PC・Chromebook本体に .morejaga ファイルで安全保存＆ブラウザ内ギャラリーで作品一覧管理</p>
 
   <div class="start-cards">
@@ -300,7 +301,7 @@ body.mobile-mode .m-fold-btn{display:block}
       </div>
     </div>
     <footer style="text-align:center;font-size:11px;border-top:1px solid var(--border);padding-top:8px">
-      モアじゃがペイントー for Web (Ver. 26.4.1) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
+      モアじゃがペイントー for Web (Ver. 26.4.2) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
     </footer>
   </section>
 
@@ -892,10 +893,13 @@ window.addEventListener('pointerup', () => { if (svDrag) { svDrag = false; pushR
 document.getElementById('size-slider').oninput = e => { document.getElementById('size-val').textContent = e.target.value; updateBrushPreview(); };
 document.getElementById('alpha-slider').oninput = e => { document.getElementById('alpha-val').textContent = e.target.value + '%'; updateBrushPreview(); };
 document.getElementById('stab-slider').oninput = e => { document.getElementById('stab-val').textContent = e.target.value; };
-let navTimer = null;
+let navTimer = null, navFrame = null;
 function updateNavigator() {
   clearTimeout(navTimer);
   navTimer = setTimeout(() => {
+    if (navFrame !== null) cancelAnimationFrame(navFrame);
+    navFrame = requestAnimationFrame(() => {
+    navFrame = null;
     if (!navC || document.getElementById('editor-screen').style.display !== 'flex') return;
     const nw = navC.width, nh = navC.height;
     navX.clearRect(0, 0, nw, nh); navX.fillStyle = '#ffffff'; navX.fillRect(0, 0, nw, nh);
@@ -908,6 +912,7 @@ function updateNavigator() {
     const rx = Math.max(imageX, Math.min(imageX + imageWidth - rw, imageX + imageWidth / 2 - imageWidth / (2 * zScale) - panX * (imageWidth / (W * zScale))));
     const ry = Math.max(imageY, Math.min(imageY + imageHeight - rh, imageY + imageHeight / 2 - imageHeight / (2 * zScale) - panY * (imageHeight / (H * zScale))));
     navX.strokeStyle = '#ef4444'; navX.lineWidth = 2; navX.strokeRect(rx, ry, rw, rh);
+    });
   }, 80);
 }
 navC.addEventListener('pointerdown', e => {
@@ -953,7 +958,27 @@ function rebuildStack() {
   }
   updateNavigator();
 }
-function updateLayerThumbs() { layers.forEach((l, i) => { const im = document.getElementById('lthumb-' + i); if (im) im.src = l.canvas.toDataURL(); }); updateNavigator(); }
+let thumbnailTimer = null;
+function updateLayerThumbs() {
+  clearTimeout(thumbnailTimer);
+  thumbnailTimer = setTimeout(() => {
+    const thumbCanvas = document.createElement('canvas');
+    thumbCanvas.width = 128; thumbCanvas.height = 88;
+    const thumbCtx = thumbCanvas.getContext('2d');
+    layers.forEach((l, i) => {
+      const im = document.getElementById('lthumb-' + i);
+      if (!im) return;
+      thumbCtx.clearRect(0, 0, thumbCanvas.width, thumbCanvas.height);
+      const scale = Math.min(thumbCanvas.width / W, thumbCanvas.height / H);
+      const dw = W * scale, dh = H * scale;
+      thumbCtx.drawImage(l.canvas, (thumbCanvas.width - dw) / 2, (thumbCanvas.height - dh) / 2, dw, dh);
+      im.src = thumbCanvas.toDataURL('image/png');
+    });
+    thumbCanvas.width = 0;
+    thumbCanvas.height = 0;
+    updateNavigator();
+  }, 120);
+}
 function zoomLayerPreview(e, idx) {
   e.stopPropagation();
   const l = layers[idx]; if (!l) return;
@@ -1292,7 +1317,7 @@ async function saveProjectFile(saveAs) {
     titleInput.value = titleInput.value.trim() || words.untitled[li];
     const safeName = sanitizeFilename(titleInput.value);
     const sL = layers.map(l => ({ name: l.name, visible: l.visible, opacity: l.opacity, blend: l.blend, clip: l.clip, lock: l.lock, data: l.canvas.toDataURL() }));
-    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.1', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
+    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.2', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
     const json = JSON.stringify(payload); JSON.parse(json);
     if (window.showSaveFilePicker) {
       try {
