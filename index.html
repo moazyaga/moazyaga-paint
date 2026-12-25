@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>モアじゃがペイントー for Web | Ver. 26.4.0 - 美術・デザイン学習グラフィック制作ツール</title>
+<title>モアじゃがペイントー for Web | Ver. 26.4.1 - 美術・デザイン学習グラフィック制作ツール</title>
 <meta name="description" content="小・中・高校の美術・情報学習やChromebookでの授業利用に最適な、ブラウザ完結型の安全なグラフィック制作・ベクター作図・画像編集ソフトウェアです。">
 <meta name="rating" content="General">
 <meta name="audience" content="all">
@@ -33,7 +33,7 @@
   "isFamilyFriendly": true,
   "accessibilityFeature": ["highContrastDisplay", "resizeText", "alternativeText"],
   "operatingSystem": "ChromeOS, Windows, macOS, iOS, Android",
-  "softwareVersion": "26.4.0",
+  "softwareVersion": "26.4.1",
   "description": "小・中・高校の美術授業や情報教育、デジタルデザイン学習を支援するブラウザ完結型の安全なグラフィック制作・ベクター作図ソフトウェア。",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
 }
@@ -95,9 +95,10 @@ input[type="text"],input[type="number"],select{background:var(--bg);color:var(--
 .pen-item.er.active{background:linear-gradient(135deg,#db2777,#e11d48);border-color:#ffffff}
 #pen-rack hr{width:85%;border:0;border-top:1px solid var(--border);margin:2px 0;flex-shrink:0}
 
-#right-panels-wrapper{display:contents}
-#mobile-dock-tabs{display:none}
-#color-dock{width:clamp(185px,15vw,215px);background:var(--panel);border-right:2px solid var(--border);padding:8px;display:flex;flex-direction:column;gap:7px;z-index:24;overflow-y:auto;flex-shrink:0}
+#right-panels-wrapper{width:clamp(245px,18vw,280px);background:var(--panel);border-right:2px solid var(--border);display:flex;flex-direction:column;z-index:24;overflow:hidden;flex-shrink:0;order:0}
+#mobile-dock-tabs{display:flex;background:var(--bg);border-bottom:1px solid var(--border);padding:4px 6px;gap:4px;align-items:center;flex-shrink:0}
+#color-dock, #right-panels-wrapper aside{width:100%;flex:1;min-height:0;border:none;padding:8px;display:flex;flex-direction:column;gap:7px;overflow-y:auto}
+#color-dock.m-hidden, #right-panels-wrapper aside.m-hidden{display:none!important}
 .color-top-row{display:flex;align-items:center;gap:6px;justify-content:space-between}
 .btn-eyedrop-top{background:var(--card);border:2px solid var(--border);padding:5px 8px;border-radius:8px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:3px}
 .btn-eyedrop-top.active{background:linear-gradient(135deg,#0d9488,#059669);color:#fff;border-color:#fff;box-shadow:0 0 10px rgba(16,185,129,0.6)}
@@ -152,6 +153,11 @@ aside{width:clamp(245px,18vw,280px);background:var(--panel);border-left:2px soli
   body:not(.force-pc) header.in-editor .brand { display:none; }
   body:not(.force-pc) .pc-only { display:none !important; }
   body:not(.force-pc) #editor-screen { flex-direction: column; }
+  body:not(.force-pc) #right-panels-wrapper { order:3; width:100%; height:33vh; min-height:175px; max-height:245px; border-right:0; border-top:2px solid var(--border); padding-bottom:env(safe-area-inset-bottom); transition:height .15s; }
+  body:not(.force-pc) #pen-rack { order:1; }
+  body:not(.force-pc) #workspace { order:2; }
+  body:not(.force-pc) #color-dock, body:not(.force-pc) #right-panels-wrapper aside { padding:6px 8px; -webkit-overflow-scrolling:touch; }
+  body:not(.force-pc) #mobile-dock-tabs { padding:3px 6px; }
   body:not(.force-pc) #pen-rack { width:100%; flex-direction:row; border-right:none; border-bottom:2px solid var(--border); padding:4px 6px; overflow-x:auto; overflow-y:hidden; gap:5px; align-items:center; overscroll-behavior-x:contain; scrollbar-width:none; }
   body:not(.force-pc) #pen-rack::-webkit-scrollbar { display:none; }
   body:not(.force-pc) .pen-item { width:auto; border-radius:8px; border-right:1px solid var(--border); padding:6px 9px; font-size:12px; }
@@ -159,11 +165,7 @@ aside{width:clamp(245px,18vw,280px);background:var(--panel);border-left:2px soli
   body:not(.force-pc) #pen-rack hr { display:none; }
   body:not(.force-pc) #workspace { flex:1; padding:6px; }
   body:not(.force-pc) #navigator-box { display:none !important; }
-  body:not(.force-pc) #right-panels-wrapper { display:flex; flex-direction:column; width:100%; height:33vh; min-height:175px; max-height:245px; background:var(--panel); border-top:2px solid var(--border); z-index:25; flex-shrink:0; padding-bottom:env(safe-area-inset-bottom); transition:height .15s; }
   body:not(.force-pc) #right-panels-wrapper.collapsed { height:38px; min-height:38px; overflow:hidden; }
-  body:not(.force-pc) #mobile-dock-tabs { display:flex; background:var(--bg); border-bottom:1px solid var(--border); padding:3px 6px; gap:4px; align-items:center; }
-  body:not(.force-pc) #color-dock, body:not(.force-pc) aside { width:100%; flex:1; border:none; padding:6px 8px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-  body:not(.force-pc) #color-dock.m-hidden, body:not(.force-pc) aside.m-hidden { display:none !important; }
 }
 body.mobile-mode header { padding:4px 6px; gap:4px; flex-wrap:nowrap !important; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
 body.mobile-mode header::-webkit-scrollbar { display:none; }
@@ -172,6 +174,10 @@ body.mobile-mode header > button { flex-shrink:0; }
 body.mobile-mode header.in-editor .brand { display:none; }
 body.mobile-mode .pc-only { display:none !important; }
 body.mobile-mode #editor-screen { flex-direction: column; }
+body.mobile-mode #right-panels-wrapper { order:3; width:100%; height:33vh; min-height:175px; max-height:245px; border-right:0; border-top:2px solid var(--border); padding-bottom:env(safe-area-inset-bottom); transition:height .15s; }
+body.mobile-mode #pen-rack { order:1; }
+body.mobile-mode #workspace { order:2; }
+body.mobile-mode #color-dock, body.mobile-mode #right-panels-wrapper aside { padding:6px 8px; -webkit-overflow-scrolling:touch; }
 body.mobile-mode #pen-rack { width:100%; flex-direction:row; border-right:none; border-bottom:2px solid var(--border); padding:4px 6px; overflow-x:auto; overflow-y:hidden; gap:5px; align-items:center; overscroll-behavior-x:contain; scrollbar-width:none; }
 body.mobile-mode #pen-rack::-webkit-scrollbar { display:none; }
 body.mobile-mode .pen-item { width:auto; border-radius:8px; border-right:1px solid var(--border); padding:6px 9px; font-size:12px; }
@@ -179,14 +185,12 @@ body.mobile-mode .pen-item.active { width:auto; padding:7px 11px; font-size:12px
 body.mobile-mode #pen-rack hr { display:none; }
 body.mobile-mode #workspace { flex:1; padding:6px; }
 body.mobile-mode #navigator-box { display:none !important; }
-body.mobile-mode #right-panels-wrapper { display:flex; flex-direction:column; width:100%; height:33vh; min-height:175px; max-height:245px; background:var(--panel); border-top:2px solid var(--border); z-index:25; flex-shrink:0; padding-bottom:env(safe-area-inset-bottom); transition:height .15s; }
 body.mobile-mode #right-panels-wrapper.collapsed { height:38px; min-height:38px; overflow:hidden; }
-body.mobile-mode #mobile-dock-tabs { display:flex; background:var(--bg); border-bottom:1px solid var(--border); padding:3px 6px; gap:4px; align-items:center; }
-body.mobile-mode #color-dock, body.mobile-mode aside { width:100%; flex:1; border:none; padding:6px 8px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display:none !important; }
-.m-tab{flex:1;padding:5px;font-size:11px;border-radius:6px;background:var(--card);border:1px solid var(--border);text-align:center}
+.m-tab{flex:1;min-width:0;padding:5px;font-size:11px;border-radius:6px;background:var(--card);border:1px solid var(--border);text-align:center}
 .m-tab.active{background:var(--accent);color:#fff;border-color:#7dd3fc}
-.m-fold-btn{padding:5px 10px;font-size:11px;border-radius:6px;background:#334155;color:#facc15;border:1px solid #64748b;font-weight:900}
+.m-fold-btn{display:none;padding:5px 10px;font-size:11px;border-radius:6px;background:#334155;color:#facc15;border:1px solid #64748b;font-weight:900}
+@media (max-width:820px){body:not(.force-pc) .m-fold-btn{display:block}}
+body.mobile-mode .m-fold-btn{display:block}
 .recent-grid .swatch.empty{background:var(--card);border:1px dashed var(--border);cursor:default}
 #art-title{font-size:16px!important}
 @media (min-width:821px) and (max-width:1120px){
@@ -232,7 +236,7 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
 
 <main id="home-screen">
   <h1 style="margin:0;font-size:25px;text-align:center" data-t="appTitle">🥔 モアじゃがペイントー for Web</h1>
-  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.0</div>
+  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.1</div>
   <p style="margin:0;color:var(--sub);font-size:13px;text-align:center" data-t="homeSub">PC・Chromebook本体に .morejaga ファイルで安全保存＆ブラウザ内ギャラリーで作品一覧管理</p>
 
   <div class="start-cards">
@@ -296,7 +300,7 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
       </div>
     </div>
     <footer style="text-align:center;font-size:11px;border-top:1px solid var(--border);padding-top:8px">
-      モアじゃがペイントー for Web (Ver. 26.4.0) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
+      モアじゃがペイントー for Web (Ver. 26.4.1) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
     </footer>
   </section>
 
@@ -304,6 +308,82 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
   <input type="file" id="proj-file-input" accept=".morejaga,.json" style="display:none" onchange="handleProjectFileUpload(event)">
 </main>
 <div id="editor-screen">
+  <div id="right-panels-wrapper">
+    <div id="mobile-dock-tabs" role="tablist" aria-label="パネル切り替え">
+      <button id="mtab-color" class="m-tab active" role="tab" aria-selected="true" onclick="switchMobileDock('color')" data-t="mTabColor">🎨 カラー</button>
+      <button id="mtab-layer" class="m-tab" role="tab" aria-selected="false" onclick="switchMobileDock('layer')" data-t="mTabLayer">📚 レイヤー</button>
+      <button id="mfold-btn" class="m-fold-btn" onclick="toggleMobileDockFold()">▼ 畳む</button>
+    </div>
+    <div id="color-dock">
+      <div class="color-top-row">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div id="cur-color-box" style="width:28px;height:28px;border-radius:7px;border:2px solid var(--border);background:#0284c7"></div>
+          <span id="hex-label" style="font-size:12px;font-weight:900" translate="no">#0284C7</span>
+        </div>
+        <button id="btn-eyedrop" class="btn-eyedrop-top" onclick="setTool('eyedrop')" title="色抽出 (Alt+クリック)">💉 <span data-t="dEyedrop">スポイト</span></button>
+      </div>
+
+      <div class="web-tabs">
+        <button id="tab-pal" class="web-tab active" onclick="switchColorTab('pal')" data-t="tPal">🎨 32色パレット</button>
+        <button id="tab-mix" class="web-tab" onclick="switchColorTab('mix')" data-t="tMix">🎚️ 四角・RGB調整</button>
+      </div>
+      <div id="pane-pal"><div class="swatch-grid" id="palette-box"></div></div>
+      <div id="pane-mix" style="display:none;flex-direction:column;gap:5px">
+        <div id="sv-box"><div id="sv-cursor"></div></div>
+        <div class="sl-row"><span>🌈 色相</span><input type="range" id="hue-slider" min="0" max="360" value="200"></div>
+        <div class="sl-row"><span>R (赤)</span><input type="range" id="r-slider" min="0" max="255" value="2"></div>
+        <div class="sl-row"><span>G (緑)</span><input type="range" id="g-slider" min="0" max="255" value="132"></div>
+        <div class="sl-row"><span>B (青)</span><input type="range" id="b-slider" min="0" max="255" value="199"></div>
+      </div>
+      <div style="font-size:10px;font-weight:800;color:var(--sub);margin-top:2px" data-t="recentColorsTitle">🕒 最近使った色（最大15色）</div>
+      <div class="recent-grid" id="recent-colors-box"></div>
+
+      <hr style="width:100%;border:0;border-top:1px solid var(--border);margin:1px 0">
+      <div id="brush-preview-box"><div id="brush-dot"></div></div>
+      <div class="sl-row"><span>🖌️ <span data-t="sizeLabel">太さ</span>: <b id="size-val" translate="no">8</b></span><input type="range" id="size-slider" min="1" max="60" value="8"></div>
+      <div class="sl-row"><span>💧 <span data-t="alphaLabel">不透明度</span>: <b id="alpha-val" translate="no">100%</b></span><input type="range" id="alpha-slider" min="10" max="100" value="100"></div>
+      <div class="sl-row"><span>✨ <span data-t="stabLabel">補正</span>: <b id="stab-val" translate="no">40</b></span><input type="range" id="stab-slider" min="0" max="85" value="40"></div>
+    </div>
+    <aside class="m-hidden">
+      <div class="panel-title">
+        <span data-t="layersTitle">レイヤー管理</span>
+        <div style="display:flex;gap:3px">
+          <button class="mini-btn pc-only" onclick="duplicateActiveLayer()" title="レイヤー複製">📋</button>
+          <button class="mini-btn pc-only" onclick="mergeLayerDown()" title="下のレイヤーと結合">⤵️</button>
+          <button class="mini-btn" onclick="mergeVisibleLayers()" data-t="mergeVisible" title="表示中レイヤーを結合">表示レイヤー結合</button>
+          <button class="mini-btn pc-only" onclick="clearActiveLayer()" title="選択レイヤーを全消去">🧹</button>
+          <button class="mini-btn" style="background:#0284c7;color:#fff" onclick="addRasterLayer()" data-t="btnAddLayer">＋ 追加</button>
+        </div>
+      </div>
+
+      <div id="layer-vector" class="layer-box vector" onclick="setTool('vselect')">
+        <div class="layer-row">
+          <span data-t="layerVector">📐 ベクター層</span>
+          <button class="mini-btn" onclick="event.stopPropagation();scaleSelectedVector(1.2)">🔍+</button>
+          <button class="mini-btn" style="background:#dc2626;color:#fff" onclick="event.stopPropagation();deleteSelectedVector()">🗑️</button>
+        </div>
+      </div>
+
+      <div id="raster-layers-list" style="display:flex;flex-direction:column;gap:5px"></div>
+
+      <div class="layer-box pc-only" style="border-left:4px solid #06b6d4">
+        <div class="layer-row"><span>🎨 色調補正・線画抽出</span></div>
+        <div style="display:flex;gap:4px">
+          <button class="mini-btn" style="flex:1" onclick="openToneModal()">🌈 色相・明度</button>
+          <button class="mini-btn" style="flex:1;background:#0891b2;color:#fff" onclick="extractLineArt()">✒️ 線画抽出</button>
+        </div>
+      </div>
+
+      <div class="layer-box" style="border-left:4px solid #a855f7">
+        <div class="layer-row"><span data-t="layerTrace">🖼️ なぞり描き下絵</span><input type="checkbox" id="trace-visible" checked onchange="renderTraceLayer()"></div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:10px"><span data-t="opacityLabel">うすさ:</span><input type="range" id="trace-opacity" min="0" max="100" value="40" oninput="renderTraceLayer()" style="flex:1"></div>
+        <button onclick="document.getElementById('trace-file-input').click()" data-t="btnLoadTrace">📂 下絵画像を読み込む</button>
+        <button onclick="autoTraceVector()" style="background:#9333ea;color:#fff;border-color:#c084fc" data-t="btnAutoTrace">🪄 下絵を自動ベクター化</button>
+      </div>
+
+      <div class="panel-title" data-t="hintTitle">操作ヒント</div><div class="info-box" id="hint-text"></div>
+    </aside>
+  </div>
   <nav id="pen-rack" aria-label="描画ツール一覧">
     <button id="btn-ballpen" class="pen-item active" onclick="selectPen('ballpen')"><span class="p-ico">✒️</span><span data-t="pBall">ボールペン</span></button>
     <button id="btn-chalk" class="pen-item" onclick="selectPen('chalk')"><span class="p-ico">🖍️</span><span data-t="pChalk">チョーク</span></button>
@@ -367,84 +447,6 @@ body.mobile-mode #color-dock.m-hidden, body.mobile-mode aside.m-hidden { display
       <button id="zoom-out-btn">➖</button>
       <button id="zoom-in-btn">➕</button>
     </div>
-  </div>
-  <div id="right-panels-wrapper">
-    <div id="mobile-dock-tabs">
-      <button id="mtab-color" class="m-tab active" onclick="switchMobileDock('color')" data-t="mTabColor">🎨 色・ブラシ</button>
-      <button id="mtab-layer" class="m-tab" onclick="switchMobileDock('layer')" data-t="mTabLayer">📚 レイヤー・下絵</button>
-      <button id="mfold-btn" class="m-fold-btn" onclick="toggleMobileDockFold()">▼ 畳む</button>
-    </div>
-
-    <div id="color-dock">
-      <div class="color-top-row">
-        <div style="display:flex;align-items:center;gap:6px">
-          <div id="cur-color-box" style="width:28px;height:28px;border-radius:7px;border:2px solid var(--border);background:#0284c7"></div>
-          <span id="hex-label" style="font-size:12px;font-weight:900" translate="no">#0284C7</span>
-        </div>
-        <button id="btn-eyedrop" class="btn-eyedrop-top" onclick="setTool('eyedrop')" title="色抽出 (Alt+クリック)">💉 <span data-t="dEyedrop">スポイト</span></button>
-      </div>
-
-      <div class="web-tabs">
-        <button id="tab-pal" class="web-tab active" onclick="switchColorTab('pal')" data-t="tPal">🎨 32色パレット</button>
-        <button id="tab-mix" class="web-tab" onclick="switchColorTab('mix')" data-t="tMix">🎚️ 四角・RGB調整</button>
-      </div>
-      <div id="pane-pal"><div class="swatch-grid" id="palette-box"></div></div>
-      <div id="pane-mix" style="display:none;flex-direction:column;gap:5px">
-        <div id="sv-box"><div id="sv-cursor"></div></div>
-        <div class="sl-row"><span>🌈 色相</span><input type="range" id="hue-slider" min="0" max="360" value="200"></div>
-        <div class="sl-row"><span>R (赤)</span><input type="range" id="r-slider" min="0" max="255" value="2"></div>
-        <div class="sl-row"><span>G (緑)</span><input type="range" id="g-slider" min="0" max="255" value="132"></div>
-        <div class="sl-row"><span>B (青)</span><input type="range" id="b-slider" min="0" max="255" value="199"></div>
-      </div>
-      <div style="font-size:10px;font-weight:800;color:var(--sub);margin-top:2px" data-t="recentColorsTitle">🕒 最近使った色（最大15色）</div>
-      <div class="recent-grid" id="recent-colors-box"></div>
-
-      <hr style="width:100%;border:0;border-top:1px solid var(--border);margin:1px 0">
-      <div id="brush-preview-box"><div id="brush-dot"></div></div>
-      <div class="sl-row"><span>🖌️ <span data-t="sizeLabel">太さ</span>: <b id="size-val" translate="no">8</b></span><input type="range" id="size-slider" min="1" max="60" value="8"></div>
-      <div class="sl-row"><span>💧 <span data-t="alphaLabel">不透明度</span>: <b id="alpha-val" translate="no">100%</b></span><input type="range" id="alpha-slider" min="10" max="100" value="100"></div>
-      <div class="sl-row"><span>✨ <span data-t="stabLabel">補正</span>: <b id="stab-val" translate="no">40</b></span><input type="range" id="stab-slider" min="0" max="85" value="40"></div>
-    </div>
-
-    <aside class="m-hidden">
-      <div class="panel-title">
-        <span data-t="layersTitle">レイヤー管理</span>
-        <div style="display:flex;gap:3px">
-          <button class="mini-btn pc-only" onclick="duplicateActiveLayer()" title="レイヤー複製">📋</button>
-          <button class="mini-btn pc-only" onclick="mergeLayerDown()" title="下のレイヤーと結合">⤵️</button>
-          <button class="mini-btn" onclick="mergeVisibleLayers()" data-t="mergeVisible" title="表示中レイヤーを結合">表示レイヤー結合</button>
-          <button class="mini-btn pc-only" onclick="clearActiveLayer()" title="選択レイヤーを全消去">🧹</button>
-          <button class="mini-btn" style="background:#0284c7;color:#fff" onclick="addRasterLayer()" data-t="btnAddLayer">＋ 追加</button>
-        </div>
-      </div>
-
-      <div id="layer-vector" class="layer-box vector" onclick="setTool('vselect')">
-        <div class="layer-row">
-          <span data-t="layerVector">📐 ベクター層</span>
-          <button class="mini-btn" onclick="event.stopPropagation();scaleSelectedVector(1.2)">🔍+</button>
-          <button class="mini-btn" style="background:#dc2626;color:#fff" onclick="event.stopPropagation();deleteSelectedVector()">🗑️</button>
-        </div>
-      </div>
-
-      <div id="raster-layers-list" style="display:flex;flex-direction:column;gap:5px"></div>
-
-      <div class="layer-box pc-only" style="border-left:4px solid #06b6d4">
-        <div class="layer-row"><span>🎨 色調補正・線画抽出</span></div>
-        <div style="display:flex;gap:4px">
-          <button class="mini-btn" style="flex:1" onclick="openToneModal()">🌈 色相・明度</button>
-          <button class="mini-btn" style="flex:1;background:#0891b2;color:#fff" onclick="extractLineArt()">✒️ 線画抽出</button>
-        </div>
-      </div>
-
-      <div class="layer-box" style="border-left:4px solid #a855f7">
-        <div class="layer-row"><span data-t="layerTrace">🖼️ なぞり描き下絵</span><input type="checkbox" id="trace-visible" checked onchange="renderTraceLayer()"></div>
-        <div style="display:flex;align-items:center;gap:4px;font-size:10px"><span data-t="opacityLabel">うすさ:</span><input type="range" id="trace-opacity" min="0" max="100" value="40" oninput="renderTraceLayer()" style="flex:1"></div>
-        <button onclick="document.getElementById('trace-file-input').click()" data-t="btnLoadTrace">📂 下絵画像を読み込む</button>
-        <button onclick="autoTraceVector()" style="background:#9333ea;color:#fff;border-color:#c084fc" data-t="btnAutoTrace">🪄 下絵を自動ベクター化</button>
-      </div>
-
-      <div class="panel-title" data-t="hintTitle">操作ヒント</div><div class="info-box" id="hint-text"></div>
-    </aside>
   </div>
 </div>
 <!-- 新規プロジェクト作成モーダル（プロジェクト名＆サイズ指定） -->
@@ -532,7 +534,7 @@ const words = {
   pWater: ["水彩混色", "Watercolor"], pSparkle: ["装飾ブラシ", "Deco Stamp"], dBlur: ["ぼかし", "Blur"], pEraser: ["消しゴム", "Eraser"],
   dBucket: ["バケツ", "Fill Bucket"], dGrad: ["グラデ", "Gradient"], dText: ["文字入れ", "Text"], dEyedrop: ["スポイト", "Picker"], dLasso: ["投げなわ", "Lasso"],
   dLine: ["直線", "Line"], dRect: ["四角", "Rect"], dCircle: ["円", "Circle"], dFocus: ["集中線", "Focus Lines"], dVPen: ["ベクター", "Vector"], dVSelect: ["線移動", "Move Vec"],
-  mTabColor: ["🎨 色・ブラシ", "🎨 Color/Brush"], mTabLayer: ["📚 レイヤー・下絵", "📚 Layers/Trace"],
+  mTabColor: ["🎨 カラー", "🎨 Color"], mTabLayer: ["📚 レイヤー", "📚 Layers"],
   tPal: ["🎨 32色パレット", "🎨 32 Palette"], tMix: ["🎚️ 四角・RGB調整", "🎚️ RGB Mixer"], recentColorsTitle: ["🕒 最近使った色（最大15色）", "🕒 Recent Colors (Max 15)"],
   lRot: ["🔄 回転", "🔄 Rotate"], lFlip: ["↔️ 反転", "↔️ Flip"], lCopy: ["📋 複製", "📋 Copy"], lFill: ["🪣 塗り", "🪣 Fill"], lDel: ["🗑️ 消去", "🗑️ Del"], lDone: ["✅ 確定", "✅ Done"],
   sizeLabel: ["太さ", "Size"], alphaLabel: ["不透明度", "Opacity"], stabLabel: ["補正", "Stab"],
@@ -780,6 +782,8 @@ function switchMobileDock(tab) {
   if (isDockFolded) toggleMobileDockFold(false);
   document.getElementById('mtab-color').classList.toggle('active', tab === 'color');
   document.getElementById('mtab-layer').classList.toggle('active', tab === 'layer');
+  document.getElementById('mtab-color').setAttribute('aria-selected', String(tab === 'color'));
+  document.getElementById('mtab-layer').setAttribute('aria-selected', String(tab === 'layer'));
   document.getElementById('color-dock').classList.toggle('m-hidden', tab !== 'color');
   document.querySelector('aside').classList.toggle('m-hidden', tab !== 'layer');
   fitCanvasToScreen();
@@ -1288,7 +1292,7 @@ async function saveProjectFile(saveAs) {
     titleInput.value = titleInput.value.trim() || words.untitled[li];
     const safeName = sanitizeFilename(titleInput.value);
     const sL = layers.map(l => ({ name: l.name, visible: l.visible, opacity: l.opacity, blend: l.blend, clip: l.clip, lock: l.lock, data: l.canvas.toDataURL() }));
-    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.0', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
+    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.1', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
     const json = JSON.stringify(payload); JSON.parse(json);
     if (window.showSaveFilePicker) {
       try {
