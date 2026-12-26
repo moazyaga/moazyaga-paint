@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>モアじゃがペイントー for Web | Ver. 26.4.3 - 美術・デザイン学習グラフィック制作ツール</title>
+<title>モアじゃがペイントー for Web | Ver. 26.4.4 - 美術・デザイン学習グラフィック制作ツール</title>
 <meta name="description" content="小・中・高校の美術・情報学習やChromebookでの授業利用に最適な、ブラウザ完結型の安全なグラフィック制作・ベクター作図・画像編集ソフトウェアです。">
 <meta name="rating" content="General">
 <meta name="audience" content="all">
@@ -34,7 +34,7 @@
   "isFamilyFriendly": true,
   "accessibilityFeature": ["highContrastDisplay", "resizeText", "alternativeText"],
   "operatingSystem": "ChromeOS, Windows, macOS, iOS, Android",
-  "softwareVersion": "26.4.3",
+  "softwareVersion": "26.4.4",
   "description": "小・中・高校の美術授業や情報教育、デジタルデザイン学習を支援するブラウザ完結型の安全なグラフィック制作・ベクター作図ソフトウェア。",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
 }
@@ -114,6 +114,9 @@ input[type="text"],input[type="number"],select{background:var(--bg);color:var(--
 #sv-cursor{width:13px;height:13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 4px #000;position:absolute;transform:translate(-50%,-50%);pointer-events:none}
 .sl-row{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:bold}
 .sl-row input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:11px;border-radius:6px;border:1px solid var(--border);outline:none;cursor:pointer}
+.brush-size-controls{display:flex;align-items:center;gap:8px}
+.brush-size-controls input[type="range"]{flex:1;min-width:0}
+.brush-size-controls input[type="number"]{width:54px;padding:3px;text-align:center}
 .sl-row input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid #0f172a;box-shadow:0 1px 4px rgba(0,0,0,0.6)}
 #brush-preview-box{width:100%;height:40px;border-radius:7px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;background-color:#fff;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}
 #workspace{flex:1;display:flex;align-items:center;justify-content:center;background:var(--ws);padding:10px;position:relative;overflow:hidden;touch-action:none;overscroll-behavior:none;min-height:0;min-width:0}
@@ -237,7 +240,7 @@ body.mobile-mode .m-fold-btn{display:block}
 
 <main id="home-screen">
   <h1 style="margin:0;font-size:25px;text-align:center" data-t="appTitle">🥔 モアじゃがペイントー for Web</h1>
-  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.3</div>
+  <div style="font-size:12px;font-weight:800;color:var(--sub);margin-top:-12px" translate="no">Ver. 26.4.4</div>
   <p style="margin:0;color:var(--sub);font-size:13px;text-align:center" data-t="homeSub">PC・Chromebook本体に .morejaga ファイルで安全保存＆ブラウザ内ギャラリーで作品一覧管理</p>
 
   <div class="start-cards">
@@ -301,7 +304,7 @@ body.mobile-mode .m-fold-btn{display:block}
       </div>
     </div>
     <footer style="text-align:center;font-size:11px;border-top:1px solid var(--border);padding-top:8px">
-      モアじゃがペイントー for Web (Ver. 26.4.3) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
+      モアじゃがペイントー for Web (Ver. 26.4.4) | 教育・美術・デザイン学習用グラフィック制作ツール | 全年齢対象 (General)
     </footer>
   </section>
 
@@ -341,7 +344,13 @@ body.mobile-mode .m-fold-btn{display:block}
 
       <hr style="width:100%;border:0;border-top:1px solid var(--border);margin:1px 0">
       <div id="brush-preview-box"><div id="brush-dot"></div></div>
-      <div class="sl-row"><span>🖌️ <span data-t="sizeLabel">太さ</span>: <b id="size-val" translate="no">8</b></span><input type="range" id="size-slider" min="1" max="60" value="8"></div>
+      <div class="sl-row">
+        <label id="size-label" for="size-slider">🖌️ <span data-t="sizeLabel">太さ (px)</span>: <b id="size-val" translate="no">4 px</b></label>
+        <div class="brush-size-controls">
+          <input type="range" id="size-slider" min="1" max="60" step="1" value="4" aria-labelledby="size-label">
+          <input type="number" id="size-number" min="1" max="60" step="1" value="4" aria-labelledby="size-label">
+        </div>
+      </div>
       <div class="sl-row"><span>💧 <span data-t="alphaLabel">不透明度</span>: <b id="alpha-val" translate="no">100%</b></span><input type="range" id="alpha-slider" min="10" max="100" value="100"></div>
       <div class="sl-row"><span>✨ <span data-t="stabLabel">補正</span>: <b id="stab-val" translate="no">40</b></span><input type="range" id="stab-slider" min="0" max="85" value="40"></div>
     </div>
@@ -581,10 +590,13 @@ const words = {
   folderHelp: ["「📂 プロジェクトを開く」またはブラウザ自動保存ギャラリーをご利用ください。", "Use Open Project or the local browser gallery."],
   loadError: ["ファイルの読み込みに失敗しました。", "Failed to load the project file."], imageError: ["画像の読み込みに失敗しました。", "Failed to load image."],
   textPrompt: ["配置するテキストを入力してください：", "Enter text to place:"],
-  sizeLandscape: ["横長 900×600", "Landscape 900×600"], sizePortrait: ["縦長 600×900", "Portrait 600×900"], sizeSquare: ["正方形 800×800", "Square 800×800"], sizeHd: ["HD 1280×720", "HD 1280×720"], widthLabel: ["幅:", "Width:"], heightLabel: ["高さ:", "Height:"]
+  sizeLabel: ["太さ (px)", "Size (px)"],
+  sizeLandscape: ["横長 900×600", "Landscape 900×600"], sizePortrait: ["縦長 600×900", "Portrait 600×900"], sizeSquare: ["正方形 800×800", "Square 800×800"], widthLabel: ["幅:", "Width:"], heightLabel: ["高さ:", "Height:"]
 };
 
 let li = 0, tool = 'brush', prevTool = 'brush', penType = 'ballpen', curColor = '#0284c7', isLight = false;
+const penDefaultSizes = Object.freeze({ ballpen: 4, chalk: 24, marker: 12, pencil: 2, fude: 10, spray: 18, water: 12, sparkle: 16, eraser: 20 });
+const penSizes = { ...penDefaultSizes };
 let mirror = false, bgMode = 0, flipH = false, viewAngle = 0, showGrid = false, monoCheck = false, frameMode = 0;
 let traceImg = null, fileHandle = null, currentArtId = null, workSeconds = 0, isDirty = false, sessionId = 0;
 let W = 900, H = 600, pendingTraceMode = false;
@@ -832,15 +844,72 @@ function switchColorTab(tab) {
   document.getElementById('pane-pal').style.display = tab === 'pal' ? 'block' : 'none';
   document.getElementById('pane-mix').style.display = tab === 'mix' ? 'flex' : 'none';
 }
+const brushTextureTiles = new Map(), brushTexturePatterns = new WeakMap(), brushTextureDataUrls = new WeakMap();
+function getBrushTexturePattern(ctx, type) {
+  const key = type + ':' + curColor;
+  let tile = brushTextureTiles.get(key);
+  if (!tile) {
+    tile = document.createElement('canvas'); tile.width = tile.height = 192;
+    const tileCtx = tile.getContext('2d'), coarse = document.createElement('canvas');
+    coarse.width = type === 'chalk' ? 32 : 64;
+    coarse.height = type === 'chalk' ? 32 : 48;
+    const coarseCtx = coarse.getContext('2d'), coarseNoise = coarseCtx.createImageData(coarse.width, coarse.height);
+    for (let i = 0; i < coarseNoise.data.length; i += 4) {
+      const value = Math.random() * 255;
+      coarseNoise.data[i] = coarseNoise.data[i + 1] = coarseNoise.data[i + 2] = value;
+      coarseNoise.data[i + 3] = 255;
+    }
+    coarseCtx.putImageData(coarseNoise, 0, 0);
+    tileCtx.imageSmoothingEnabled = true;
+    tileCtx.drawImage(coarse, 0, 0, tile.width, tile.height);
+    const image = tileCtx.getImageData(0, 0, tile.width, tile.height);
+    const rgb = [1, 3, 5].map(i => parseInt(curColor.slice(i, i + 2), 16));
+    for (let i = 0; i < image.data.length; i += 4) {
+      const cloud = image.data[i] / 255, grain = Math.random();
+      const threshold = type === 'chalk' ? 0.3 + cloud * 0.42 : 0.46 + cloud * 0.25;
+      if (grain < threshold) {
+        image.data[i] = rgb[0]; image.data[i + 1] = rgb[1]; image.data[i + 2] = rgb[2];
+        const variation = Math.random();
+        image.data[i + 3] = type === 'chalk'
+          ? 25 + variation * (110 + cloud * 120)
+          : 35 + variation * (120 + cloud * 100);
+      } else {
+        image.data[i + 3] = 0;
+      }
+    }
+    tileCtx.putImageData(image, 0, 0);
+    coarse.width = coarse.height = 0;
+    brushTextureTiles.set(key, tile);
+    if (brushTextureTiles.size > 12) brushTextureTiles.delete(brushTextureTiles.keys().next().value);
+  }
+  let patterns = brushTexturePatterns.get(ctx);
+  if (!patterns) { patterns = new Map(); brushTexturePatterns.set(ctx, patterns); }
+  if (!patterns.has(key)) {
+    patterns.set(key, ctx.createPattern(tile, 'repeat'));
+    if (patterns.size > 16) patterns.delete(patterns.keys().next().value);
+  }
+  return patterns.get(key);
+}
+function getBrushTexturePreview(type) {
+  const tile = brushTextureTiles.get(type + ':' + curColor);
+  if (!tile) return '';
+  if (!brushTextureDataUrls.has(tile)) brushTextureDataUrls.set(tile, tile.toDataURL());
+  return brushTextureDataUrls.get(tile);
+}
 function updateBrushPreview() {
   const dot = document.getElementById('brush-dot'); if (!dot) return;
   const sz = Number(document.getElementById('size-slider').value), op = Number(document.getElementById('alpha-slider').value) / 100;
-  const previewSize = penType === 'pencil' ? Math.min(36, Math.max(2, sz * 0.45)) : penType === 'chalk' ? Math.min(36, Math.max(4, sz)) : Math.min(36, Math.max(2, sz));
+  const previewSize = Math.min(36, Math.max(2, sz));
   dot.style.width = previewSize + 'px';
-  dot.style.height = penType === 'pencil' ? previewSize * 0.55 + 'px' : previewSize + 'px';
+  dot.style.height = previewSize + 'px';
   dot.style.borderRadius = penType === 'chalk' ? '2px' : (penType === 'pencil' ? '1px' : '50%');
-  dot.style.background = curColor;
-  dot.style.opacity = penType === 'marker' ? op * 0.45 : (penType === 'pencil' ? op * 0.65 : penType === 'chalk' ? op * 0.75 : op);
+  const hasTexture = penType === 'chalk' || penType === 'pencil';
+  if (hasTexture) getBrushTexturePattern(pX, penType);
+  const texture = hasTexture ? getBrushTexturePreview(penType) : '';
+  dot.style.backgroundColor = texture ? 'transparent' : curColor;
+  dot.style.backgroundImage = texture ? `url("${texture}")` : 'none';
+  dot.style.backgroundSize = texture ? '96px 96px' : 'auto';
+  dot.style.opacity = penType === 'marker' ? op * 0.45 : (penType === 'pencil' ? op * 0.82 : penType === 'chalk' ? op * 0.95 : op);
   dot.style.boxShadow = (penType === 'spray' || penType === 'sparkle') ? `0 0 ${sz * 0.6}px ${curColor}` : 'none';
   dot.style.border = 'none';
 }
@@ -898,7 +967,18 @@ window.addEventListener('pointerup', () => { if (svDrag) { svDrag = false; pushR
   el.oninput = () => { const hx = '#' + ['r-slider','g-slider','b-slider'].map(k => Number(document.getElementById(k).value).toString(16).padStart(2,'0')).join(''); setCurColor(hx, true); };
   el.onchange = () => pushRecentColor(curColor);
 });
-document.getElementById('size-slider').oninput = e => { document.getElementById('size-val').textContent = e.target.value; updateBrushPreview(); };
+function updatePenSize(value) {
+  if (!Number.isFinite(Number(value)) || value === '') return;
+  const size = Math.max(1, Math.min(60, Math.round(Number(value))));
+  document.getElementById('size-slider').value = size;
+  document.getElementById('size-number').value = size;
+  document.getElementById('size-val').textContent = size + ' px';
+  penSizes[tool === 'eraser' ? 'eraser' : penType] = size;
+  updateBrushPreview();
+}
+document.getElementById('size-slider').oninput = e => updatePenSize(e.target.value);
+document.getElementById('size-number').oninput = e => { if (e.target.value !== '') updatePenSize(e.target.value); };
+document.getElementById('size-number').onchange = e => updatePenSize(e.target.value || penSizes[tool === 'eraser' ? 'eraser' : penType] || penDefaultSizes[tool === 'eraser' ? 'eraser' : penType]);
 document.getElementById('alpha-slider').oninput = e => { document.getElementById('alpha-val').textContent = e.target.value + '%'; updateBrushPreview(); };
 document.getElementById('stab-slider').oninput = e => { document.getElementById('stab-val').textContent = e.target.value; };
 let navTimer = null, navFrame = null;
@@ -1325,7 +1405,7 @@ async function saveProjectFile(saveAs) {
     titleInput.value = titleInput.value.trim() || words.untitled[li];
     const safeName = sanitizeFilename(titleInput.value);
     const sL = layers.map(l => ({ name: l.name, visible: l.visible, opacity: l.opacity, blend: l.blend, clip: l.clip, lock: l.lock, data: l.canvas.toDataURL() }));
-    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.3', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
+    const payload = { app: 'MoreJagaPaintPRO', ver: '26.4.4', title: safeName, w: W, h: H, workSeconds: workSeconds, thumb: makeCompressedThumb(), date: new Date().toLocaleDateString(), layers: sL, vecs: vecs };
     const json = JSON.stringify(payload); JSON.parse(json);
     if (window.showSaveFilePicker) {
       try {
@@ -1538,11 +1618,18 @@ function renderMerged(forceWhiteBg) {
   }
   oX.drawImage(vC, 0, 0); return out;
 }
-function selectPen(pt) { penType = pt; setTool('brush', 'btn-' + pt); updateBrushPreview(); }
+function selectPen(pt) {
+  penType = pt;
+  setTool('brush', 'btn-' + pt);
+  updatePenSize(penSizes[pt] ?? penDefaultSizes[pt] ?? penDefaultSizes.ballpen);
+}
 function setTool(t, btnId) {
   if (t === 'eyedrop' && tool !== 'eyedrop') prevTool = tool;
+  const wasEraser = tool === 'eraser';
   commitLasso(); if (!t.startsWith('v')) selIdx = -1; renderVecs();
   tool = t;
+  if (t === 'eraser') updatePenSize(penSizes.eraser ?? penDefaultSizes.eraser);
+  else if (wasEraser) updatePenSize(penSizes[penType] ?? penDefaultSizes[penType]);
   document.querySelectorAll('#pen-rack button, #btn-eyedrop').forEach(b => b.classList.remove('active'));
   const b = document.getElementById(btnId || ('btn-' + t)); if (b) b.classList.add('active');
   document.getElementById('layer-vector').classList.toggle('selected', t.startsWith('v'));
@@ -1697,18 +1784,19 @@ function renderBrushStroke(targetCtx, lay, x1, y1, cx, cy, x2, y2, pressure, isE
   const sz = Number(document.getElementById('size-slider').value), op = document.getElementById('alpha-slider').value / 100;
   const safeP = Math.max(0.15, Math.min(1.0, pressure)), curveP = Math.pow(safeP, 1.3);
   targetCtx.save(); targetCtx.lineCap = 'round'; targetCtx.lineJoin = 'round';
-  targetCtx.globalAlpha = isTemp ? 1.0 : op;
+  targetCtx.globalAlpha = op;
   targetCtx.strokeStyle = curColor; targetCtx.fillStyle = curColor;
   targetCtx.globalCompositeOperation = isEr ? 'destination-out' : (!isTemp && lay.lock ? 'source-atop' : 'source-over');
   const drawQuad = (ax, ay, qx, qy, bx, by) => {
     if (!isEr && penType === 'spray') {
-      for (let k = 0; k < sz * 2; k++) { const a = Math.random() * 6.28, r = Math.random() * sz * 1.3; targetCtx.fillRect(bx + Math.cos(a) * r, by + Math.sin(a) * r, 1.5, 1.5); }
+      const particleSize = Math.max(0.5, sz * 0.05);
+      for (let k = 0; k < sz * 2; k++) { const a = Math.random() * 6.28, r = Math.random() * sz * 0.5; targetCtx.fillRect(bx + Math.cos(a) * r, by + Math.sin(a) * r, particleSize, particleSize); }
       return;
     }
     if (!isEr && penType === 'sparkle') {
       if (Math.hypot(bx - lastSparkle.x, by - lastSparkle.y) < Math.max(10, sz * 0.9)) return;
       lastSparkle = { x: bx, y: by };
-      const sr = Math.max(4, sz * 0.65);
+      const sr = Math.max(2, sz * 0.5);
       targetCtx.beginPath();
       for (let i = 0; i < 8; i++) { const rad = (i % 2 === 0 ? sr : sr * 0.32), ang = i * Math.PI / 4; targetCtx.lineTo(bx + Math.cos(ang) * rad, by + Math.sin(ang) * rad); }
       targetCtx.closePath(); targetCtx.fill(); return;
@@ -1728,57 +1816,37 @@ function renderBrushStroke(targetCtx, lay, x1, y1, cx, cy, x2, y2, pressure, isE
     targetCtx.lineJoin = 'round';
 
     if (!isEr && penType === 'chalk') {
-      if (!isTemp) targetCtx.globalAlpha = op * 0.72;
-      targetCtx.lineCap = 'square';
+      const lineWidth = Math.max(1, sz * (0.85 + curveP * 0.15));
+      targetCtx.lineCap = 'butt';
       targetCtx.lineJoin = 'bevel';
-      targetCtx.lineWidth = Math.max(1, sz * (0.9 + curveP * 0.25));
       targetCtx.beginPath();
       targetCtx.moveTo(ax, ay);
       targetCtx.quadraticCurveTo(qx, qy, bx, by);
+      targetCtx.lineWidth = lineWidth;
+      targetCtx.globalAlpha = op * 0.08;
+      targetCtx.strokeStyle = curColor;
       targetCtx.stroke();
-
-      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
-      if (len > 0.1) {
-        const nx = -dy / len, ny = dx / len;
-        const edge = Math.max(0.35, sz * 0.11);
-        targetCtx.save();
-        targetCtx.globalAlpha *= 0.38;
-        targetCtx.lineWidth = Math.max(0.6, sz * 0.055);
-        for (const side of [-1, 1]) {
-          const shift = edge * side;
-          targetCtx.beginPath();
-          targetCtx.moveTo(ax + nx * shift, ay + ny * shift);
-          targetCtx.quadraticCurveTo(qx + nx * shift, qy + ny * shift, bx + nx * shift, by + ny * shift);
-          targetCtx.stroke();
-        }
-        targetCtx.restore();
-      }
+      targetCtx.globalAlpha = op * 0.95;
+      targetCtx.strokeStyle = getBrushTexturePattern(targetCtx, 'chalk');
+      targetCtx.stroke();
     } else if (!isEr && penType === 'pencil') {
-      if (!isTemp) targetCtx.globalAlpha = op * 0.58;
+      const lineWidth = Math.max(1, sz * (0.85 + curveP * 0.15));
       targetCtx.lineCap = 'butt';
       targetCtx.lineJoin = 'round';
-      targetCtx.lineWidth = Math.max(0.6, sz * (0.28 + curveP * 0.22));
       targetCtx.beginPath();
       targetCtx.moveTo(ax, ay);
       targetCtx.quadraticCurveTo(qx, qy, bx, by);
+      targetCtx.lineWidth = lineWidth;
+      targetCtx.globalAlpha = op * 0.12;
+      targetCtx.strokeStyle = curColor;
       targetCtx.stroke();
-
-      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
-      if (len > 0.1) {
-        const nx = -dy / len, ny = dx / len;
-        const grain = Math.max(0.25, sz * 0.065);
-        targetCtx.save();
-        targetCtx.globalAlpha *= 0.42;
-        targetCtx.lineWidth = Math.max(0.45, sz * 0.035);
-        targetCtx.beginPath();
-        targetCtx.moveTo(ax + nx * grain, ay + ny * grain);
-        targetCtx.quadraticCurveTo(qx + nx * grain, qy + ny * grain, bx + nx * grain, by + ny * grain);
-        targetCtx.stroke();
-        targetCtx.restore();
-      }
+      targetCtx.globalAlpha = op * 0.82;
+      targetCtx.strokeStyle = getBrushTexturePattern(targetCtx, 'pencil');
+      targetCtx.stroke();
     } else {
-      targetCtx.lineWidth = Math.max(0.8, sz * (penType === 'ballpen' ? 0.85 : (penType === 'marker' ? 2.2 : curveP * (penType === 'fude' ? 2.0 : 1.4))));
-      if (!isEr && penType === 'marker') { if (!isTemp) targetCtx.globalAlpha = op * 0.45; }
+      const pressureWidth = penType === 'fude' ? 0.5 + curveP * 0.5 : 1;
+      targetCtx.lineWidth = Math.max(1, sz * pressureWidth);
+      if (!isEr && penType === 'marker') targetCtx.globalAlpha = op * 0.45;
       targetCtx.beginPath();
       targetCtx.moveTo(ax, ay);
       targetCtx.quadraticCurveTo(qx, qy, bx, by);
@@ -1847,8 +1915,7 @@ hitC.addEventListener('pointerdown', e => {
     const isEr = (tool === 'eraser') || (e.buttons === 32) || (e.button === 5);
     useTempStroke = (!isEr && (penType === 'marker' || penType === 'pencil' || penType === 'chalk'));
     if (useTempStroke) {
-      const op = document.getElementById('alpha-slider').value / 100;
-      pC.style.opacity = penType === 'marker' ? op * 0.45 : (penType === 'pencil' ? op * 0.6 : op * 0.7);
+      pC.style.opacity = 1;
       pX.clearRect(0, 0, W, H);
       renderBrushStroke(pX, layers[activeIdx], p.x, p.y, p.x, p.y, p.x + 0.1, p.y + 0.1, rawP, false, true);
     } else {
@@ -1982,7 +2049,7 @@ wsEl.addEventListener('touchstart', e => {
   if (e.touches.length >= 2) {
     e.preventDefault(); isMultiTouch = true; if (draw) { draw = false; undoAction(); }
     twoTapTime = Date.now(); twoMoved = false; const [t1, t2] = e.touches;
-    tStartDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY); tStartScale = zScale; tStartPan = { x: panX, y: panY };
+    tStartDist = Math.max(1, Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)); tStartScale = zScale; tStartPan = { x: panX, y: panY };
     tStartMid = { x: (t1.clientX + t2.clientX) / 2, y: (t1.clientY + t2.clientY) / 2 };
   }
 }, { passive: false });
