@@ -1,6 +1,6 @@
 # 🥔 モアじゃがペイントー for Web
 
-**Current version: Ver. 26.4.2**
+**Current version: Ver. 26.4.3**
 
 小学校・中学校・高等学校の美術授業や情報教育、Chromebook・Windows PC・タブレットでの学習に最適な、**インストール不要・ブラウザ完結型のグラフィック制作＆ベクター作図Webアプリケーション**です。
 

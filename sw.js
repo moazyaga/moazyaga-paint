@@ -1,4 +1,4 @@
-const CACHE_NAME = 'morejaga-paint-cache-v26.4.2';
+const CACHE_NAME = 'morejaga-paint-cache-v26.4.3';
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
